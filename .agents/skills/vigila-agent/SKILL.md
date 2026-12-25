@@ -56,10 +56,9 @@ Rules:
 - `public/vigila-logo.png` is the official mark: two orange wings forming a V.
   Byte-identical to the supplied reference. Never redraw, recolour, stretch,
   box, pill or border it.
-- ASCII versions (hero, terminals, neofetch, footer) must trace that exact
-  two-wing shape: negative V, notch, pointed tips, orange `#ff6b00`.
-- Exactly ONE ASCII logo in the hero. A duplicated block banner above/below
-  it is a defect — remove it, keep the single exact mark.
+- No ASCII/block-letter logo anywhere (hero, terminals, neofetch, footer):
+  every logo slot uses the exact `/vigila-logo.png` image. A redrawn or
+  ASCII mark is a defect — replace it with the exact image.
 
 ## Agent model (no downloadable CLI)
 

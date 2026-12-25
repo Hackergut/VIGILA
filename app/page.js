@@ -14,7 +14,7 @@ import GlyphBackground from "../components/GlyphBackground";
 import RiskCharts from "../components/RiskCharts";
 import LogoMarquee from "../components/LogoMarquee";
 import GridRise from "../components/GridRise";
-import { AsciiBanner, AsciiLogo, PromptText } from "../components/Terminal";
+import { VigilaLogo, PromptText } from "../components/Terminal";
 import { BaseNav, BaseFooter } from "../components/BaseNav";
 
 async function postLead(payload) {
@@ -303,7 +303,7 @@ export default function Page() {
 
     {/* PROBLEM */}
     <section id="ai-sites" className="cr-feature"><div className="wrap">
-      <p className="cr-num">01 · VIGILA SCAN</p><motion.div {...fade}><h2>Six flaws removed.</h2></motion.div><motion.div {...fade} className="editorial"><Image src="/editorial/section-attacks.webp" alt="AI hacker agents attacking a shielded server fortress" width={1200} height={525} sizes="(max-width:900px) 100vw, 1080px" loading="lazy"/></motion.div>
+      <p className="cr-num">01 · VIGILA SCAN</p><motion.div {...fade}><h2>Six flaws removed.</h2></motion.div><motion.div {...fade} className="editorial"><Image src="/editorial/section-attacks.webp" alt="AI hacker agents attacking a shielded server fortress" width={1200} height={525} sizes="(max-width:1200px) calc(100vw - 48px), 1152px" quality={92} loading="lazy"/></motion.div>
       <div className="grid g3" style={{ marginTop: 36 }}>
         {AI_PROBLEMS.map(([t, p, fix, tag], i) => (
           <motion.article className="card" key={t} {...fade} transition={{ ...fade.transition, delay: i * 0.06 }}>
@@ -353,7 +353,7 @@ export default function Page() {
       <motion.div {...fade}><h2>Every surface covered.</h2></motion.div>
       <div className="grid g4" style={{ marginTop: 32 }}>
         <article className="card"><span className="tag">WEB</span><h3>Web scan</h3><p>Real score, free.</p><p style={{ marginTop: 14 }}><a href="#scanner">Scan →</a></p></article>
-        <article className="card"><span className="tag">TERMINAL</span><h3>Agent workflow</h3><AsciiBanner size="sm" opacity={0.9} /><p className="mono" style={{ fontSize: 11.5, marginTop: 10 }}><PromptText text="$ vigila install yoursite.com" /></p><p style={{ marginTop: 14 }}><CopyBtn text="vigila install yoursite.com" /></p></article>
+        <article className="card"><span className="tag">TERMINAL</span><h3>Agent workflow</h3><VigilaLogo size="sm" opacity={0.9} /><p className="mono" style={{ fontSize: 11.5, marginTop: 10 }}><PromptText text="$ vigila install yoursite.com" /></p><p style={{ marginTop: 14 }}><CopyBtn text="vigila install yoursite.com" /></p></article>
         <article className="card"><span className="tag">MOBILE</span><h3>Mobile</h3><p>Chat or callback.</p><p style={{ marginTop: 14 }}><button className="btn ghost small" onClick={() => setCallback({})}>Book callback</button></p></article>
         <article className="card"><span className="tag">REPORT</span><h3>Report</h3><p className="mono" style={{ fontSize: 13 }}>{'{ "score": 52, "grade": "D" }'}</p><p style={{ marginTop: 14 }}><CopyBtn text={'{ "score": 52, "grade": "D", "problems": 8 }'} /></p></article>
       </div>
@@ -431,7 +431,7 @@ export default function Page() {
     {/* TEAM */}
     <section id="team"><div className="wrap">
       <motion.div {...fade}><h2>Team.</h2></motion.div>
-      <motion.div {...fade} className="visual"><Image src="/editorial/section-team.webp" alt="Senior security team reviewing a European threat map in a dark operations room" width={1200} height={525} sizes="(max-width:900px) 100vw, 1080px" loading="lazy" /></motion.div>
+      <motion.div {...fade} className="visual"><Image src="/editorial/section-team.webp" alt="Senior security team reviewing a European threat map in a dark operations room" width={1200} height={525} sizes="(max-width:1200px) calc(100vw - 48px), 1152px" quality={92} loading="lazy" /></motion.div>
       <div className="grid g3" style={{ marginTop: 28 }}>
         {TEAM.map(([t, senior, p, saves], i) => (
           <motion.article className="card" key={t} {...fade} transition={{ ...fade.transition, delay: i * 0.05 }}>
@@ -450,7 +450,7 @@ export default function Page() {
     <section id="trust" className="cr-feature cr-alt"><div className="wrap"><p className="cr-num">04 · VIGILA TRUST</p>
       <div className="grid g2" style={{ gap: 56, alignItems: "start" }}>
         <motion.div {...fade}>
-          <h2>CISO-ready.</h2><p className="lead">Read-only. Approval first.</p><div className="editorial" style={{marginBottom:24}}><Image src="/editorial/section-trust.webp" alt="Bitcoin sealed in an orange quantum vault" width={1200} height={525} sizes="(max-width:900px) 100vw, 520px" loading="lazy"/></div>
+          <h2>CISO-ready.</h2><p className="lead">Read-only. Approval first.</p><div className="editorial" style={{marginBottom:24}}><Image src="/editorial/section-trust.webp" alt="Bitcoin sealed in an orange quantum vault" width={1200} height={525} sizes="(max-width:900px) calc(100vw - 48px), 520px" quality={92} loading="lazy"/></div>
           <button className="btn ghost" onClick={() => setCallback({ topic: "Trust documents" })}>Request documents</button>
         </motion.div>
         <motion.div className="card" {...fade} style={{ padding: 28 }}>
@@ -527,7 +527,7 @@ export default function Page() {
         </div>
       </motion.div>
     </div></section>
-    <section id="blog" className="glyph-section"><GlyphBackground /><div className="wrap"><h2>Threat blog.</h2><p className="lead">Real news. Verified sources.</p><div className="grid g3" style={{marginTop:32}}>{BLOG_POSTS.slice(0,3).map(p=><article className="card blog-card" key={p.slug}><a href={`/blog/${p.slug}`}><Image className="blog-img" src={p.image} alt={p.alt} width={1000} height={562} sizes="(max-width:900px) 100vw, 340px" loading="lazy"/></a><div className="blog-body"><span className="tag orange">{p.category}</span><p className="grey mono">{p.date} · {p.source}</p><h3><a href={`/blog/${p.slug}`}>{p.title}</a></h3><p>{p.excerpt}</p></div></article>)}</div><p style={{marginTop:24}}><a className="btn ghost" href="/blog">All news →</a></p></div></section>
+    <section id="blog" className="glyph-section"><GlyphBackground /><div className="wrap"><h2>Threat blog.</h2><p className="lead">Real news. Verified sources.</p><div className="grid g3" style={{marginTop:32}}>{BLOG_POSTS.slice(0,3).map(p=><article className="card blog-card" key={p.slug}><a href={`/blog/${p.slug}`}><Image className="blog-img" src={p.image} alt={p.alt} width={1000} height={562} sizes="(max-width:900px) calc(100vw - 48px), 373px" quality={90} loading="lazy"/></a><div className="blog-body"><span className="tag orange">{p.category}</span><p className="grey mono">{p.date} · {p.source}</p><h3><a href={`/blog/${p.slug}`}>{p.title}</a></h3><p>{p.excerpt}</p></div></article>)}</div><p style={{marginTop:24}}><a className="btn ghost" href="/blog">All news →</a></p></div></section>
     {/* FAQ */}
     <section id="faq"><div className="wrap"><div className="faq">
       <div className="faq-left">
@@ -541,7 +541,7 @@ export default function Page() {
 
     {/* CONTACT HERO + FORM */}
     <section style={{ borderBottom: 0, paddingBottom: 0 }}><div className="wrap">
-      <div className="contact-hero"><Image src="/shield.webp" alt="" aria-hidden="true" fill sizes="(max-width:900px) 100vw, 1080px" loading="lazy" className="contact-img" />
+      <div className="contact-hero"><Image src="/shield.webp" alt="" aria-hidden="true" fill sizes="(max-width:1200px) calc(100vw - 48px), 1152px" quality={90} loading="lazy" className="contact-img" />
         <h2>Scan your site.</h2><p className="lead">Free. Specialist-led.</p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 26 }}>
           <a className="pill" href="#scanner"><span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--accent)", display: "inline-block" }} /> Free scan</a>
@@ -557,7 +557,7 @@ export default function Page() {
 
     {/* RESULTS — honest outcomes, no invented clients or reviews */}
     <section id="results"><div className="wrap">
-      <motion.div {...fade}><h2>Proven outcomes.</h2></motion.div><motion.div {...fade} className="editorial"><Image src="/editorial/section-fines.webp" alt="Breached vault with orange coins escaping" width={1200} height={525} sizes="(max-width:900px) 100vw, 1080px" loading="lazy"/></motion.div>
+      <motion.div {...fade}><h2>Proven outcomes.</h2></motion.div><motion.div {...fade} className="editorial"><Image src="/editorial/section-fines.webp" alt="Breached vault with orange coins escaping" width={1200} height={525} sizes="(max-width:1200px) calc(100vw - 48px), 1152px" quality={92} loading="lazy"/></motion.div>
       <div className="grid g3" style={{ marginTop: 36 }}>
         {[
           ["CONSENT FIXED", "Trackers gated", "Reject really blocks.", "0 before consent"],

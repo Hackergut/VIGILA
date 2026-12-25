@@ -2,17 +2,17 @@
 import { useState } from "react";
 export const SECTIONS=[
 ["00","Index","#index","Every section, one index."],
-["01","GDPR fines","#gdpr","What a flaw can cost under GDPR."],
+["01","GDPR fines","/fines","What a flaw can cost under GDPR."],
 ["02","How it works","#fixes","Scan. Fix. Monitor."],
 ["03","Live terminal","#ascii-scanner","The attacker view, live."],
-["04","VIGILA Agent","#agent","Installed on authorized domains. Every flaw intercepted."],
-["05","Docs","#docs","45 passive checks, documented."],
-["06","Pricing","#pricing","Audit & Fix from \u20ac2,490."],
-["07","Senior team","#team","Senior specialists, not a dashboard."],
+["04","VIGILA Agent","/agent","Installed on authorized domains. Every flaw intercepted."],
+["05","Docs","/docs","45 passive checks, documented."],
+["06","Pricing","/pricing","Audit & Fix from \u20ac2,490."],
+["07","Senior team","/about","Senior specialists, not a dashboard."],
 ["08","Trust","#trust","Proof, not promises."],
-["09","Blog","#blog","Real news. Verified sources."],
+["09","Blog","/blog","Real news. Verified sources."],
 ["10","FAQ","#faq","Straight answers."],
-["11","Contact","#contact","Free callback. No pressure."]];
+["11","Contact","/contact","Free callback. No pressure."]];
 export function CornerLetters(){return <div className="corner-letters" aria-hidden="true"><span className="cl tl">V</span><span className="cl tr">G</span><span className="cl bl">L</span><span className="cl br">A</span><span className="cl-plus top">+</span><span className="cl-plus bottom">+</span></div>}
 export function SecHead({n,title}){return <div className="sec-head" aria-hidden="true"><span className="sec-num">{n}</span><span className="sec-title">{title}</span><span className="sec-label">SEC-{n}</span></div>}
 export function IndexSection(){return <section id="index" className="index-section"><SecHead n="00" title="Index"/><div className="wrap">{SECTIONS.slice(1).map(([n,t,h,d])=><a key={n} className="index-row" href={h}><span className="index-sec">SEC-{n}</span><span className="index-title">{t}</span><span className="index-desc">{d}</span><span className="index-mark" aria-hidden="true">\u259a</span></a>)}</div></section>}
