@@ -1,0 +1,24 @@
+{
+  "bin": {
+    "vigila": "./bin/vigila.js"
+  },
+  "description": "VIGILA passive GDPR and website security scanner CLI",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "sandbox",
+    "README.md"
+  ],
+  "license": "MIT",
+  "name": "vigila-cli",
+  "scripts": {
+    "scan:example": "node bin/vigila.js scan example.com --out examples",
+    "scan:vigila": "node bin/vigila.js scan vigila-tols-verc.vercel.app --out examples",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "2.0.0"
+}

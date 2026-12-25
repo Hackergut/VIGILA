@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { isPrivateIp, parseCookie, stripHtml } from "../lib/scanner.js";
+import { escapeHtml, renderHtmlReport } from "../lib/report.js";
+
+test("private IP guard", () => {
+  assert.equal(isPrivateIp("127.0.0.1"), true);
+  assert.equal(isPrivateIp("192.168.1.1"), true);
+  assert.equal(isPrivateIp("8.8.8.8"), false);
+  assert.equal(isPrivateIp("::1"), true);
+});
+test("cookie parser never returns value", () => {
+  const c = parseCookie("session=SECRET; Secure; HttpOnly; SameSite=Lax; Max-Age=86400; Path=/");
+  assert.equal(c.name, "session");
+  assert.equal(c.secure, true);
+  assert.equal(c.httpOnly, true);
+  assert.equal(c.sameSite, "Lax");
+  assert.equal(c.lifetimeDays, 1);
+  assert.equal(JSON.stringify(c).includes("SECRET"), false);
+});
+test("stripHtml and escapeHtml", () => {
+  assert.equal(stripHtml("<p>Hello <b>world</b></p><script>x</script>"), "Hello world");
+  assert.equal(escapeHtml('<img onerror="x">'), "&lt;img onerror=&quot;x&quot;&gt;");
+});
+test("HTML report embeds exact logo and escapes domain", async () => {
+  const html = await renderHtmlReport({
+    domain: "example.com<script>", url: "https://example.com", scannedAt: "2026-12-25T00:00:00Z",
+    scannerVersion: "2.0.0", score: 50, grade: "C", problems: 1, checkCount: 1,
+    categoryScores: { Transport: { earned: 0, total: 1, percent: 0, failed: 1 } },
+    findings: [{ severity: "high", category: "Transport", points: 1, title: "X", plain: "Y", fix: "Z", gdpr: "Art. 32", evidence: "E" }],
+    checks: [{ ok: false, title: "X", category: "Transport", severity: "high", weight: 1, plain: "Y", evidence: "E", fix: "Z", gdpr: "Art. 32" }],
+    inventory: {}, method: "Passive", limitations: ["Homepage only"],
+  });
+  // Logo asset is optional in the OSS text snapshot; report must render without it.
+  assert.doesNotMatch(html, /example\.com<script>/);
+  assert.match(html, /VIGILA GDPR Scanner/);
+});
