@@ -10,6 +10,7 @@ import { BLOG_POSTS } from "../lib/blog";
 import { AI_PROBLEMS, STEPS, TEAM, PLANS, FAQS, STACKS, RISK } from "../components/data";
 import { GdprSection, MalwareSection, AttackMap, Eyebrow, fade, Odometer, CopyBtn } from "../components/sections";
 import CodeBlock from "../components/CodeBlock";
+import DocsEditorial from "../components/DocsEditorial";
 import GlyphBackground from "../components/GlyphBackground";
 import RiskCharts from "../components/RiskCharts";
 import LogoMarquee from "../components/LogoMarquee";
@@ -207,7 +208,7 @@ export default function Page() {
       <a className="logo" href="#top" aria-label="VIGILA home"><img className="mark" src="/vigila-logo.png" alt="" aria-hidden="true" width="34" height="30" /><span className="glitch" data-text="VIGILA">VIGILA</span></a>
       <nav className="links">
         <a href="#ai-sites">Problem</a><a href="#fixes">Process</a><a href="#malware">Attacks</a><a href="#gdpr">Fines</a>
-        <a href="/services">Services</a><a href="/about">About</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
+        <a href="/services">Services</a><a href="/about">About</a><a href="#docs">Docs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
       </nav>
       <div className="nav-cta">
         <button className="btn ghost small nav-callback" onClick={() => setCallback({})} aria-label="Free callback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span className="nav-callback-txt">Free callback</span></button>
@@ -374,7 +375,7 @@ export default function Page() {
       <p className="dim" style={{ maxWidth: 720 }}>The VIGILA Agent is not a downloadable file. It is installed for a domain you own or may audit, after authorization checks — then it runs the GDPR-specialist analysis, finds the vulnerabilities across your domain and intercepts every flaw into one prioritized queue of corrections. Preview it live in the terminal, then enroll your domain.</p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "16px 0 24px" }}>
         <button className="btn" onClick={() => setCallback({ topic: "Install VIGILA Agent" })}>Install VIGILA Agent</button>
-        <CopyBtn text="vigila-agent scan yoursite.com --full" />
+        <CopyBtn text="vigila install yoursite.com" />
       </div>
       <div className="grid g3" style={{ margin: "28px 0" }}>
         <article className="card"><h3>GDPR specialist analysis</h3><p>Privacy policy read in full (Art. 13), consent quality, trackers before consent, transfers abroad, cookie inventory.</p></article>
@@ -385,6 +386,9 @@ export default function Page() {
       <CodeBlock />
       
     </div></section>
+
+    {/* DOCS EDITORIALE — clone Space v37 */}
+    <DocsEditorial />
 
     {/* SURFACES */}
     <section><div className="wrap">
