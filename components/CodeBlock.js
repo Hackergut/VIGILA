@@ -53,7 +53,7 @@ export default function CodeBlock() {
   }
 
   return (
-    <div className="cb" ref={ref} data-slot="code-block"><div className="cb-banner"><AsciiBanner size="sm" opacity={0.9} /><div><p>VIGILA AGENT — EXAMPLE OUTPUT</p><span>45 CHECKS · INSTALLED FOR YOUR DOMAIN — NOT DOWNLOADABLE</span></div></div>
+    <div className="cb" ref={ref} data-slot="code-block"><div className="cb-banner"><AsciiBanner size="sm" opacity={0.9} /><div><p>VIGILA AGENT — EXAMPLE OUTPUT</p><span>44 CLI CHECKS · MIT OPEN-CORE · AGENT FOR AUTHORIZED DOMAINS</span></div></div>
       <div className="cb-head">
         <span className="cb-title"><Icon d="m8 6-6 6 6 6M16 6l6 6-6 6" /> vigila.sh</span>
         <span className="cb-actions">

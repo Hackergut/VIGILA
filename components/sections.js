@@ -104,7 +104,7 @@ export function MalwareSection({ onCallback }) {
             {names.map(n => <button key={n} role="tab" aria-selected={tab === n} className={tab === n ? "on" : ""} onClick={() => setTab(n)}>{n}</button>)}
           </div>
           <div className="term-body ssh-screen" style={{ minHeight: 420 }}>
-            <div className="ssh-top"><div><AsciiLogo /><AsciiBanner size="md" /><p className="ssh-sub">CYBERSECURITY · GDPR · LIVE DEFENCE</p></div><NeofetchCard /></div>
+            <div className="ssh-top"><div><AsciiBanner size="md" /><p className="ssh-sub">CYBERSECURITY · GDPR · LIVE DEFENCE</p></div><NeofetchCard /></div>
             <p className="dim"># {tab} — simulated session, generic names only</p>
             {sc.lines.slice(0, lines).map((l, i) => (
               <div key={i} className={l.startsWith("$") || l.startsWith("vigila@shield") ? "ssh-cmd" : l.startsWith("[BLOCKED]") || l.startsWith("[CONTAINED]") || l.startsWith("[REMOVED]") ? "warn" : l.startsWith("[OK]") ? "ok" : l.startsWith("[WARN]") ? "warn" : "dim"}><PromptText text={l} /></div>))}
@@ -150,7 +150,7 @@ export function CodeTabs() {
   const lines = CODE_TABS[tab];
   return (
     <div className="term" style={{ marginTop: 32 }}>
-      <div className="cb-banner"><AsciiBanner size="sm" opacity={0.9} /><div><p>VIGILA AGENT — EXAMPLE OUTPUT</p><span>45 CHECKS · INSTALLED FOR YOUR DOMAIN — NOT DOWNLOADABLE</span></div></div>
+      <div className="cb-banner"><AsciiBanner size="sm" opacity={0.9} /><div><p>VIGILA AGENT — EXAMPLE OUTPUT</p><span>44 CLI CHECKS · MIT OPEN-CORE · AGENT FOR AUTHORIZED DOMAINS</span></div></div>
       <div className="tabs" role="tablist">
         {names.map(n => <button key={n} role="tab" aria-selected={tab === n} className={tab === n ? "on" : ""} onClick={() => setTab(n)}>{n}</button>)}
         <span style={{ marginLeft: "auto", padding: "6px 12px" }}><CopyBtn text={lines.join("\n")} /></span>
