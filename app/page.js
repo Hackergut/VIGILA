@@ -16,6 +16,7 @@ import RiskCharts from "../components/RiskCharts";
 import LogoMarquee from "../components/LogoMarquee";
 import GridRise from "../components/GridRise";
 import { AsciiBanner, AsciiLogo, PromptText } from "../components/Terminal";
+import { CornerLetters, PillNav, SecHead, IndexSection } from "../components/DragonflyFrame";
 
 async function postLead(payload) {
   const r = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
@@ -204,42 +205,8 @@ export default function Page() {
 
   return (<>
     <motion.div className="progress" style={{ scaleX: progress }} />
-    <header className="nav"><div className="wrap navin">
-      <a className="logo" href="#top" aria-label="VIGILA home"><img className="mark" src="/vigila-logo.png" alt="" aria-hidden="true" width="34" height="30" /><span className="glitch" data-text="VIGILA">VIGILA</span></a>
-      <nav className="links">
-        <a href="#ai-sites">Problem</a><a href="#fixes">Process</a><a href="#malware">Attacks</a><a href="#gdpr">Fines</a>
-        <a href="/services">Services</a><a href="/about">About</a><a href="#docs">Docs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/blog">Blog</a><a href="/contact">Contact</a>
-      </nav>
-      <div className="nav-cta">
-        <button className="btn ghost small nav-callback" onClick={() => setCallback({})} aria-label="Free callback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><span className="nav-callback-txt">Free callback</span></button>
-        <a className="btn small nav-scan" href="#scanner">Free scan</a>
-        <button className="nav-menu-btn" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(v => !v)}><span /><span /><span /></button>
-      </div>
-    </div>
-    {menuOpen && <>
-      <button className="mobile-menu-overlay" type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)} />
-      <nav className="mobile-menu" id="mobile-menu" aria-label="Mobile">
-        <p className="mm-label">How VIGILA works</p>
-        <div className="mm-steps">
-          {[["01","Scan","Free 30s scan","#scanner"],["02","Prioritize","Ranked by risk","#ai-sites"],["03","Explain","Fines, plain English","#gdpr"],["04","Fix","Senior fixes","#fixes"],["05","Verify","Re-scan proof","#results"]].map(([n,t,d,h]) => (
-            <a key={n} className="mm-step" href={h} onClick={() => setMenuOpen(false)}>
-              <span className="mm-num">{n}</span>
-              <span className="mm-step-txt"><strong>{t}</strong><small>{d}</small></span>
-              <span className="mm-arrow" aria-hidden="true">→</span>
-            </a>
-          ))}
-        </div>
-        <p className="mm-label">Sections</p>
-        <div className="mm-sections">
-          {[["#ai-sites","Problem"],["#malware","Attacks"],["#team","Team"],["#trust","Trust"],["#pricing","Pricing"],["#faq","FAQ"],["/blog","Blog"],["#contact","Contact"]].map(([h,t]) => <a key={h} href={h} onClick={() => setMenuOpen(false)}>{t}</a>)}
-        </div>
-        <div className="mm-cta">
-          <a className="btn mm-scan" href="#scanner" onClick={() => setMenuOpen(false)}>Free scan</a>
-          <button className="btn ghost mm-callback" type="button" onClick={() => { setMenuOpen(false); setCallback({}); }}>Free callback</button>
-        </div>
-      </nav>
-    </>}
-    </header>
+    <CornerLetters />
+    <PillNav onCallback={() => setCallback({})} />
 
     {/* HERO + SCANNER — centered clone of Muse preview */}
     <div className="hero" id="top">
@@ -249,13 +216,10 @@ export default function Page() {
       <div className="hero-shade" aria-hidden="true" />
       <div className="hero-in" id="scanner">
         <div className="hero-text">
-          <p className="hero-eyebrow"><span className="hero-eyebrow-dot" aria-hidden="true" />CYBERSECURITY FOR AI-BUILT WEBSITES</p>
-          <h1 className="hero-h1" aria-label="See every flaw before an attacker — or a regulator — does.">
-            {"See every ".split("").map((c, i) => <motion.span key={"a" + i} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.06 + i * 0.014 }}>{c === " " ? "\u00A0" : c}</motion.span>)}
-            <span className="hl glitch-flaw" data-text="flaw" aria-hidden="true">{"flaw".split("").map((c, i) => <motion.span key={"f" + i} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.06 + (10 + i) * 0.014 }}>{c}</motion.span>)}</span>
-            {" before an attacker — or a regulator — does.".split("").map((c, i) => <motion.span key={"b" + i} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.06 + (14 + i) * 0.014 }}>{c}</motion.span>)}
-          </h1>
-          <motion.p className="hero-lead" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.52, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>Free scan. Real score. Senior fixes from €490/month.</motion.p>
+          <div className="hero-single-logo"><AsciiLogo /><span className="hero-wordmark">VIGILA</span></div>
+          <p className="hero-eyebrow"><span className="hero-eyebrow-dot" aria-hidden="true" />CYBERSECURITY · GDPR · AI-BUILT SITES</p>
+          <h1 className="hero-h1">See every <span className="hl glitch-flaw" data-text="flaw">flaw</span>. Before they do.</h1>
+          <motion.p className="hero-lead" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.52, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>Free scan · 45 passive checks · score in ~30s. Senior fixes from €490/month.</motion.p>
           <motion.div className="hero-formwrap" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <p className="hero-prompt"><b>$</b> vigila scan <span className="grey">{"// your website domain"}</span> <span className="caret" /></p>
             <form className="scanbox" onSubmit={runScan}>
@@ -264,7 +228,7 @@ export default function Page() {
             </form>
             <div className="hero-secondary">
               <button className="btn ghost hero-sec-btn" type="button" onClick={() => setCallback({})}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>Free callback</button>
-              <button className="btn ghost hero-sec-btn" type="button" onClick={() => setBrief(true)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Threat brief</button>
+              <button className="btn ghost hero-sec-btn" type="button" onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>View pricing</button>
             </div>
             <p className="hero-trust"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Passive. Nothing installed.</p>
           </motion.div>
@@ -337,8 +301,10 @@ export default function Page() {
       </div>
     </div>
 
+    <IndexSection />
     <MalwareSection onCallback={() => setCallback({})} />
 
+    <SecHead n="01" title="GDPR fines" />
     <GdprSection />
 
     {/* PROBLEM */}
@@ -354,6 +320,7 @@ export default function Page() {
     </div></section>
 
     {/* HOW */}
+    <SecHead n="02" title="How it works" />
     <section id="fixes" className="cr-feature cr-alt"><div className="wrap">
       <p className="cr-num">02 · VIGILA FIX</p><motion.div {...fade}><h2>Scan. Fix. Monitor.</h2></motion.div>
       <div className="timeline" style={{ marginTop: 40, maxWidth: 760 }}>
@@ -370,6 +337,7 @@ export default function Page() {
     </div></section>
 
     {/* CODE */}
+    <SecHead n="04" title="VIGILA Agent" />
     <section id="agent" className="glyph-section cr-feature"><GlyphBackground /><div className="wrap">
       <p className="cr-num">[04] // VIGILA AGENT</p><motion.div {...fade}><h2>Install the agent. Intercept every flaw.</h2></motion.div>
       <p className="dim" style={{ maxWidth: 720 }}>The VIGILA Agent is not a downloadable file. It is installed for a domain you own or may audit, after authorization checks — then it runs the GDPR-specialist analysis, finds the vulnerabilities across your domain and intercepts every flaw into one prioritized queue of corrections. Preview it live in the terminal, then enroll your domain.</p>
@@ -388,6 +356,7 @@ export default function Page() {
     </div></section>
 
     {/* DOCS EDITORIALE — clone Space v37 */}
+    <SecHead n="05" title="Docs" />
     <DocsEditorial />
 
     {/* SURFACES */}
@@ -451,6 +420,7 @@ export default function Page() {
     </div></section>
 
     {/* ASCII SCANNER — main ASCII field, mid-landing */}
+    <SecHead n="03" title="Live terminal" />
     <section id="ascii-scanner" style={{ padding: 0 }}>
       <div className="ascii-panel">
         <div className="ascii-bg circuit-bg" aria-hidden="true">
@@ -461,7 +431,7 @@ export default function Page() {
           <motion.div {...fade}>
             <h2>Attacker view.</h2><p className="lead">33 checks. One score.</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 28 }}>
-              <a className="btn" href="#scanner">Check my site free</a>
+              <a className="btn" href="#scanner">Scan free</a>
               <button className="btn ghost" onClick={() => setCallback({})}>Free callback</button>
             </div>
             
@@ -471,6 +441,7 @@ export default function Page() {
     </section>
 
     {/* TEAM */}
+    <SecHead n="07" title="Senior team" />
     <section id="team"><div className="wrap">
       <motion.div {...fade}><h2>Team.</h2></motion.div>
       <motion.div {...fade} className="visual"><Image src="/editorial/section-team.webp" alt="Senior security team reviewing a European threat map in a dark operations room" width={1200} height={525} sizes="(max-width:900px) 100vw, 1080px" loading="lazy" /></motion.div>
@@ -489,6 +460,7 @@ export default function Page() {
     </div></section>
 
     {/* TRUST + ENTERPRISE */}
+    <SecHead n="08" title="Trust" />
     <section id="trust" className="cr-feature cr-alt"><div className="wrap"><p className="cr-num">04 · VIGILA TRUST</p>
       <div className="grid g2" style={{ gap: 56, alignItems: "start" }}>
         <motion.div {...fade}>
@@ -543,6 +515,7 @@ export default function Page() {
     <RiskSection />
 
     {/* PRICING */}
+    <SecHead n="06" title="Pricing" />
     <section id="pricing" className="cr-pricing"><div className="wrap"><p className="cr-num">05 · PRICING</p>
       <motion.div {...fade}><h2>Senior cover.</h2></motion.div>
       <div className="grid g4" style={{ marginTop: 32 }}>
@@ -570,8 +543,10 @@ export default function Page() {
       </motion.div>
     </div></section>
 
+    <SecHead n="09" title="Blog" />
     <section id="blog" className="glyph-section"><GlyphBackground /><div className="wrap"><h2>Threat blog.</h2><p className="lead">Real news. Verified sources.</p><div className="grid g3" style={{marginTop:32}}>{BLOG_POSTS.slice(0,3).map(p=><article className="card blog-card" key={p.slug}><a href={`/blog/${p.slug}`}><Image className="blog-img" src={p.image} alt={p.alt} width={1000} height={562} sizes="(max-width:900px) 100vw, 340px" loading="lazy"/></a><div className="blog-body"><span className="tag orange">{p.category}</span><p className="grey mono">{p.date} · {p.source}</p><h3><a href={`/blog/${p.slug}`}>{p.title}</a></h3><p>{p.excerpt}</p></div></article>)}</div><p style={{marginTop:24}}><a className="btn ghost" href="/blog">All news →</a></p></div></section>
     {/* FAQ */}
+    <SecHead n="10" title="FAQ" />
     <section id="faq"><div className="wrap"><div className="faq">
       <div className="faq-left">
         <h2>Questions.</h2>
@@ -671,7 +646,7 @@ export default function Page() {
         </div>
         <nav className="footer-col" aria-label="Scan"><h4>Scan</h4><a href="#top">Free scan</a><a href="#malware">Attacks</a><a href="#attack-surface">Surface</a><a href="#gdpr">Fines</a></nav>
         <nav className="footer-col" aria-label="Service"><h4>Service</h4><a href="#fixes">Process</a><a href="#team">Team</a><a href="#pricing">Pricing</a><a href="#contact">Callback</a></nav>
-        <nav className="footer-col" aria-label="Company"><h4>Company</h4><a href="/about">About</a><a href="/services">Services</a><a href="/careers">Careers</a><a href="/contact">Contact</a><a href="#faq">FAQ</a><button onClick={() => setBrief(true)}>Threat brief</button></nav>
+        <nav className="footer-col" aria-label="Company"><h4>Company</h4><a href="/about">About</a><a href="/services">Services</a><a href="/careers">Careers</a><a href="/contact">Contact</a><a href="#faq">FAQ</a><button onClick={() => setBrief(true)}>View pricing</button></nav>
         <nav className="footer-col" aria-label="Legal"><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookie</a><a href="/licenses">Licenses</a></nav>
       </div>
       <div className="footer-strip">
@@ -732,7 +707,8 @@ function ContactForm({ scannedDomain, onCallback, onDone }) {
     try { const d = await postLead({ type: "contact", ...f }); setState({ s: "done", ref: d.ref }); onDone?.(); }
     catch (err) { setState({ s: "error", error: err.message }); }
   }
-  return (
+  return (<>
+    <SecHead n="11" title="Contact" />
     <section id="contact"><div className="wrap">
       <div className="grid g2" style={{ gap: 56, alignItems: "start" }}>
         <motion.div {...fade}>
@@ -771,7 +747,7 @@ function ContactForm({ scannedDomain, onCallback, onDone }) {
             <p className="small">Never sold.</p>
           </form>)}
       </div>
-    </div></section>
+    </div></section></>
   );
 }
 function DeepDive() {

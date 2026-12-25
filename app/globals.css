@@ -730,3 +730,38 @@ section.docs{background:#000;border-top:1px solid rgba(255,255,255,.08);padding:
 .doc-prevnext span{font-family:var(--font-openmono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#666}
 .doc-prevnext strong{color:#ededed}
 .doc-prevnext a.next{text-align:right}
+
+/* ===== Dragonfly style setup clone Space v38 + singolo logo hero ===== */
+main>section,.hero{background:#000!important}
+.corner-letters{position:fixed;inset:0;z-index:35;pointer-events:none;mix-blend-mode:difference;color:#fff;font-family:Georgia,Times,serif}
+.corner-letters .cl{position:absolute;font-size:clamp(26px,4vw,42px);line-height:1;font-weight:400}
+.corner-letters .tl{top:12px;left:14px}.corner-letters .tr{top:12px;right:14px}.corner-letters .bl{bottom:12px;left:14px}.corner-letters .br{bottom:12px;right:14px}
+.corner-letters .cl-plus{position:absolute;left:50%;opacity:.19;font-size:20px}.corner-letters .top{top:14px}.corner-letters .bottom{bottom:14px}
+@media(max-width:640px){.corner-letters .cl{font-size:24px}.corner-letters .cl-plus{display:none}}
+.pill-wrap{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;width:min(560px,calc(100vw - 104px))}
+@media(max-width:640px){.pill-wrap{width:calc(100vw - 88px)}}
+.pill-nav{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:6px 14px 6px 18px;background:rgba(17,17,17,.92);border:1px solid rgba(255,255,255,.12);border-radius:999px;backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.pill-mark{display:flex}.pill-mark img{display:block}
+.pill-dots{display:flex;gap:6px}.pill-dots i{width:5px;height:5px;background:#ff6b00;display:block}
+.pill-menu-btn{display:flex;gap:8px;align-items:center;background:none;border:0;color:#ededed;font-family:var(--font-openmono),monospace;font-size:12px;letter-spacing:2px;cursor:pointer;padding:10px 4px}
+.pill-menu{margin-top:8px;background:rgba(10,10,10,.96);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:14px;backdrop-filter:blur(14px);max-height:calc(100vh - 110px);overflow:auto}
+.pill-menu a{display:flex;gap:14px;align-items:center;padding:10px 12px;color:#ededed;text-decoration:none;text-transform:uppercase;border-radius:8px}
+.pill-menu a:hover{background:#161616}.pill-sec{font-family:var(--font-openmono),monospace;color:#ff6b00;font-size:11px}
+.pill-menu a span:nth-child(2){flex:1}.pill-menu-cta{display:flex;gap:8px;padding:12px}
+.hero{padding-top:96px}
+.hero-single-logo{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto 26px}
+.hero-single-logo .ascii-logo{color:#ff6b00;font-size:7px;line-height:1.05;margin:0;text-align:left}
+.hero-wordmark{font-family:var(--font-openmono),monospace;font-weight:700;font-size:34px;letter-spacing:.08em;color:#ededed}
+.sec-head{position:relative;text-align:center;background:#000;padding:56px 20px 8px}
+.sec-num{display:block;color:#ff6b00;font-weight:300;font-size:clamp(34px,6vw,52px);line-height:1}
+.sec-title{display:block;text-transform:uppercase;font-weight:300;font-size:clamp(30px,6vw,56px);letter-spacing:.02em;color:#ededed;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);padding:14px 0;margin-top:12px}
+.sec-label{position:absolute;left:20px;bottom:-18px;font-family:var(--font-openmono),monospace;font-size:10px;letter-spacing:.14em;color:#666}
+.index-section{background:#000;padding-bottom:72px}
+.index-row{display:grid;grid-template-columns:84px 300px 1fr auto;gap:20px;align-items:center;border-top:1px solid rgba(255,255,255,.12);padding:20px 8px;color:#ededed;text-decoration:none}
+.index-row:hover,.index-row:focus-visible{background:#ff6b00;color:#000}
+.index-row:hover .index-sec,.index-row:hover .index-desc,.index-row:hover .index-mark{color:#000}
+.index-sec{font-family:var(--font-openmono),monospace;font-size:11px;color:#ff6b00}
+.index-title{text-transform:uppercase;font-size:clamp(17px,2.4vw,24px)}
+.index-desc{font-family:Georgia,Times,serif;font-size:16px;color:#a1a1a1}
+.index-mark{color:#ff6b00}
+@media(max-width:899px){.index-row{grid-template-columns:70px 1fr auto}.index-desc{grid-column:2}}

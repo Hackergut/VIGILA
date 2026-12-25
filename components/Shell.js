@@ -1,15 +1,11 @@
+import { CornerLetters, PillNav } from "./DragonflyFrame";
 // Tailcast logic (matt765/Tailcast, MIT): dark multi-page template —
 // sticky navbar, page hero, card grids, CTA band, column footer.
 // Adapted to VIGILA black/grey/orange, exact supplied logo.
 export function Shell({ eyebrow, title, lead, children }) {
   return (<>
-    <header className="nav"><div className="wrap navin">
-      <a className="logo" href="/" aria-label="VIGILA home"><img className="mark" src="/vigila-logo.png" alt="" aria-hidden="true" width="34" height="30" /><span className="glitch" data-text="VIGILA">VIGILA</span></a>
-      <nav className="links">
-        <a href="/services">Services</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/careers">Careers</a><a href="/contact">Contact</a>
-      </nav>
-      <div className="nav-cta"><a className="btn small nav-scan" href="/#scanner">Free scan</a></div>
-    </div></header>
+    <CornerLetters />
+    <PillNav home="/" />
     <main>
       <div className="hero"><div className="wrap hero-in">
         <p className="hero-eyebrow"><span className="hero-eyebrow-dot" aria-hidden="true" />{eyebrow}</p>
