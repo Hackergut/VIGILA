@@ -1,0 +1,3 @@
+Contact: https://vigila-tols-verc.vercel.app/#contact
+Preferred-Languages: en
+Canonical: https://vigila-tols-verc.vercel.app/.well-known/security.txt

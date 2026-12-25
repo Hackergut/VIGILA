@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://tailcast.vercel.app/sitemap-index.xml
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vigila-tols-verc.vercel.app/sitemap.xml

@@ -1,0 +1,31 @@
+# VIGILA
+> Done-for-you website cybersecurity. Free passive scan, senior fixes, monitoring.
+
+## What it is
+- Free passive scan of your own website: 33 checks, real score /100, problem counts by severity and category.
+- Full findings unlocked on a free specialist callback.
+- Seniors fix: security headers (CSP/HSTS), cookies, trackers before consent, exposed keys, legal pages, forms.
+- Monitoring with specialist callbacks on drift.
+
+## Pricing (excl. VAT)
+- Free scan + callback: €0
+- Full Audit & Fix: from €2,490 one-time
+- Shield: €490/month, 1 site monitored
+- Guard: €990/month, up to 3 sites, fixes included
+- Sentinel: €1,990/month, up to 10 sites, dedicated team
+
+## Facts
+- Scan is passive only: homepage, headers, cookies, scripts, DNS. No exploitation, nothing installed.
+- GDPR fines apply today, up to €20M or 4% of global turnover (Art. 83).
+- EU AI Act high-risk duties: 2 Dec 2027. Cyber Resilience Act in full: 11 Dec 2027.
+- No guarantee of no fines or breaches. Readiness, fixes, re-scan proof.
+- No SOC 2 or HIPAA certification claim; readiness support only.
+- Stacks checked: WordPress, Shopify, Webflow, Framer, Next.js, Wix, Squarespace, Lovable, v0, Bolt, custom code. Logos shown are technologies, not clients.
+
+## Links
+- Home / free scan: https://vigila-tols-verc.vercel.app/
+- Privacy: https://vigila-tols-verc.vercel.app/privacy
+- Terms: https://vigila-tols-verc.vercel.app/terms
+
+Threat blog: https://vigila-tols-verc.vercel.app/blog — verified hacker, crypto and cybersecurity news with source and date.
+GDPR fine calculator: Art.83 maximum €20M/4% or €10M/2% global turnover; illustrative only, not legal advice.
