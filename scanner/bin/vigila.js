@@ -4,11 +4,13 @@ import path from "node:path";
 import { scanSite, assertPublicHost } from "../lib/scanner.js";
 import { renderHtmlReport } from "../lib/report.js";
 import { runSandbox } from "../sandbox/scenarios.js";
+const MARK=["█▖                    ▗█","██▖                  ▗██","███▙                ▟███","█████              █████","█████              █████","█████              █████","█████▄            ▄█████","██████▙▖        ▗▟██████","▝███████▙      ▟███████▘","  ▀██████▌    ▐██████▀","    ▀████▌    ▐████▀","      ▀██▌    ▐██▀","        ▀▌    ▐▀"];
+const logo=()=>process.stdout.isTTY?`\x1b[38;2;255;107;0m${MARK.join("\n")}\x1b[0m\n`:`${MARK.join("\n")}\n`;
 const VERSION="2.0.0"; const [cmd,arg,...rest]=process.argv.slice(2);
 const flags=new Set(rest.filter(x=>x.startsWith("--")&&!x.includes("=")));
 const opt=n=>{const e=rest.find(x=>x.startsWith(`--${n}=`)); if(e)return e.slice(n.length+3); const i=rest.indexOf(`--${n}`); return i>=0?rest[i+1]:null;};
 const json=flags.has("--json"); const full=flags.has("--full")||!flags.has("--teaser");
-function help(){console.log(`VIGILA CLI ${VERSION} — GDPR Scanner Specialist
+function help(){console.log(logo()+`vigila@shield\nVIGILA CLI ${VERSION} — GDPR Scanner Specialist
 Passive and safe: no exploitation, brute force, login attempts or form submission.
 
 Usage:
