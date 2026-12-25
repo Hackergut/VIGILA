@@ -4,7 +4,9 @@ import path from "node:path";
 import { scanSite, assertPublicHost } from "../lib/scanner.js";
 import { renderHtmlReport } from "../lib/report.js";
 import { runSandbox } from "../sandbox/scenarios.js";
-const MARK=["█▖                    ▗█","██▖                  ▗██","███▙                ▟███","█████              █████","█████              █████","█████              █████","█████▄            ▄█████","██████▙▖        ▗▟██████","▝███████▙      ▟███████▘","  ▀██████▌    ▐██████▀","    ▀████▌    ▐████▀","      ▀██▌    ▐██▀","        ▀▌    ▐▀"];
+// Single CLI text rendering of the official two-wing mark, traced from the
+// alpha channel of assets/vigila-logo.png (exact supplied logo). Do not redraw.
+const MARK=["▐▖                                ▗▌", "▐█▙▖                            ▗▟█▌", "▐███▄                          ▄███▌", "▐█████▖                      ▗█████▌", "▐██████▌                    ▐██████▌", "▐██████▌                    ▐██████▌", "▐██████▌                    ▐██████▌", "▐██████▌                    ▐██████▌", "▐███████▙▖                ▗▟███████▌", "▐█████████▙▖            ▗▟█████████▌", "▝▀██████████▙▖        ▗▟██████████▀", "   ▀▜█████████▌      ▐█████████▛▀", "     ▝▜███████▌      ▐███████▀▘", "        ▀█████▌      ▐█████▀", "          ▝▜██▌      ▐██▛▘", "            ▝▀▘      ▝▛▘"];
 const logo=()=>process.stdout.isTTY?`\x1b[38;2;255;107;0m${MARK.join("\n")}\x1b[0m\n`:`${MARK.join("\n")}\n`;
 const VERSION="2.0.0"; const [cmd,arg,...rest]=process.argv.slice(2);
 const flags=new Set(rest.filter(x=>x.startsWith("--")&&!x.includes("=")));

@@ -35,3 +35,11 @@ test("HTML report embeds exact logo and escapes domain", async () => {
   assert.doesNotMatch(html, /example\.com<script>/);
   assert.match(html, /VIGILA GDPR Scanner/);
 });
+test("CLI banner is the single traced two-wing mark, no alternate V", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const bin = await readFile(new URL("../bin/vigila.js", import.meta.url), "utf8");
+  assert.equal((bin.match(/const MARK=/g) || []).length, 1);
+  assert.match(bin, /▐██████▌ {20}▐██████▌/); // vertical inner notch, wings apart
+  assert.match(bin, /▝▀▘ {6}▝▛▘/); // separated bottom tips
+  assert.doesNotMatch(bin, /▀▌ {4}▐▀/); // old converging-V variant removed
+});
