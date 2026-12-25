@@ -36,9 +36,7 @@ The model is deliberately short:
 
 ## The VIGILA Agent
 
-The CLI is not downloadable. There is no public zip and no download button.
-
-What you install is the **VIGILA Agent**, on your authorized domain, after
+The open-core scanner in `scanner/` is MIT and downloadable (see below). The commercial **VIGILA Agent** is installed, on your authorized domain, after
 ownership verification:
 
 ```bash
@@ -52,7 +50,7 @@ vigila install yoursite.com
 | Flaw interception | Every flaw found lands in one prioritized fix queue — nothing is reported and forgotten |
 
 ```text
-NO PUBLIC DOWNLOAD · AUTHORIZATION VERIFIED FIRST
+OPEN-CORE SCANNER MIT · AGENT AUTHORIZATION VERIFIED FIRST
 ```
 
 Enrollment returns a reference and a `queued` state for specialist
@@ -215,3 +213,17 @@ site is unaffected.
 - No guaranteed compliance, no fake countdowns, no inflated check counts:
   the declared number always matches the code that runs.
 - Secrets never enter this repo, chat or reports — Vercel env only.
+
+---
+
+## Open-core scanner (MIT)
+
+Passive GDPR + website security scanner: 44 weighted checks = 100 points, zero dependencies, Node >= 18.
+
+```bash
+git clone https://github.com/Hackergut/VIGILA.git
+cd VIGILA/scanner
+node bin/vigila.js scan example.com
+```
+
+Passive only, scan only domains you own or are authorized to test. Not GDPR certification, not legal advice. Agent, monitoring and specialist fixes are commercial. See `CONTRIBUTING.md`, `SECURITY.md`, issues labelled `good first issue`.
