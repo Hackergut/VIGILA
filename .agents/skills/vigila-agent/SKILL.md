@@ -36,6 +36,11 @@ Rules:
   clean navbar with centred links + orange CTA, centred hero, score panel as
   dashboard below, alternating sections in a 1200px container, rounded cards,
   centred pricing with the Guard card raised.
+- Dragonfly-style setup, VIGILA identity (structure pattern only — never
+  Dragonfly copy/artwork/branding): black ASCII hero, fixed serif corner
+  letters V · G · L · A, central pill nav (exact logo + orange dots + MENU
+  opening the SEC index), numbered sections SEC-01…SEC-11 (orange number,
+  centred title), editorial Index SEC-00 hairline rows with orange hover.
 - One layout logic everywhere: 1200px container, consistent section rhythm,
   alternating `#000000` / `#0a0a0a` with delineated breaks, radius scale
   6px compact / 12px cards+inputs / 24px large / pill badges+CTA.
@@ -53,6 +58,8 @@ Rules:
   box, pill or border it.
 - ASCII versions (hero, terminals, neofetch, footer) must trace that exact
   two-wing shape: negative V, notch, pointed tips, orange `#ff6b00`.
+- Exactly ONE ASCII logo in the hero. A duplicated block banner above/below
+  it is a defect — remove it, keep the single exact mark.
 
 ## Agent model (no downloadable CLI)
 
@@ -93,6 +100,15 @@ Write sections like a good docs page (the Agent Skills pattern):
 5. Every claim real: no invented clients, testimonials, certifications,
    team names, legal identity, VAT or contacts. Stack logos mean
    "stacks checked", never clients.
+
+## Repo hygiene
+
+- This repo is Next.js only (`app/`, `components/`, `lib/`, `public/`).
+  Astro template residue from the initial commit (`src/`, `.astro/`,
+  `astro.config.mjs`, `tsconfig.json`, Tailcast template files) must be
+  deleted, never extended.
+- Binary assets cannot ride the UTF-8 snapshot connector; declare them
+  missing in the README until uploaded manually / via authorized SSH git.
 
 ## Workflow
 

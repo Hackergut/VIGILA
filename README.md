@@ -91,17 +91,22 @@ copy, prices.
 | `--accent` | `#ff6b00` | the only accent — VIGILA orange |
 | `--warn` | `#ff9e45` | orange highlight step |
 
-Layout logic (pattern adapted from
-[matt765/Tailcast](https://github.com/matt765/Tailcast), MIT — logic only,
-never its colours): clean navbar with centred links and orange CTA,
-centred hero with the score panel as a dashboard below, alternating
-sections in a 1200px container, rounded cards, centred pricing with the
-Guard card raised. Radius scale 6 / 12 / 24px, pill badges and CTAs.
-OpenMono only for terminals and micro-labels.
+Layout setup (Dragonfly-style structure, VIGILA identity — pattern only,
+never Dragonfly copy, artwork or branding): black ASCII hero with **one**
+exact ASCII logo (no duplicate banner), fixed serif corner letters
+V · G · L · A framing the viewport, central pill nav with the exact logo,
+orange dots and MENU opening the SEC index, numbered sections
+SEC-01…SEC-11 with orange number and centred title, an editorial Index
+(SEC-00) with hairline rows and orange hover, original orange `#ff6b00`
+on a single black base. Earlier Tailcast layout logic (alternating
+sections, 1200px container, centred pricing, Guard card raised) stays
+underneath where it does not conflict. Radius scale 6 / 12 / 24px, pill
+badges and CTAs. OpenMono only for terminals and micro-labels.
 
 The logo is the exact official mark — two orange wings forming a V —
 used naked, never redrawn, recoloured, boxed or bordered. ASCII versions
-in the hero, terminals and footer trace that same shape. The hero ASCII
+in the hero, terminals and footer trace that same shape — exactly one
+ASCII logo in the hero, never a duplicated banner above or below it. The hero ASCII
 fades with a radial mask (`130% 100% at 50% 34%`): delineated grey steps,
 orange signal, no hard cut line on desktop or mobile.
 
@@ -180,6 +185,18 @@ Vercel project `vigila` (team `tols-verc`), production
 https://vigila-tols-verc.vercel.app. Deploys clone the approved Space
 design to the letter and are verified READY with live token, logo and
 Agent-copy checks before being called done.
+
+---
+
+## Binary assets
+
+The GitHub snapshot connector accepts UTF-8 text only, so binary assets
+(exact logo/icon/OG, `shield.webp`, `senior-team.webp`, OpenMono `.woff2`
+fonts, `public/editorial/*.webp`, `app/icon.png`) live in the Vercel
+deploy and locally, not yet in this repo. Upload them manually on GitHub
+(or push with authorized SSH git) to complete the repo; until then the
+logo image at the top of this README will not render on GitHub. The live
+site is unaffected.
 
 ---
 
