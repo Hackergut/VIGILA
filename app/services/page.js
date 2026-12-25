@@ -11,7 +11,7 @@ export default function Page() {
         ["Sentinel — €1,990/month", "Dedicated team, priority response, continuous verification."],
         ["VIGILA Agent", "Installable GDPR specialist agent for your domains: finds vulnerabilities and every flaw to fix, with evidence and a fix plan. Install from the homepage."],
       ]} />
-      <p style={{ marginTop: 24 }}><a className="btn ghost" href="/#pricing">Full pricing →</a></p>
+      <p style={{ marginTop: 24 }}><a className="btn ghost" href="/pricing">Full pricing →</a></p>
     </div></section>
   </Shell>;
 }

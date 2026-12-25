@@ -57,8 +57,8 @@ export function GdprSection() {
       </div>
       <div style={{marginTop:16}}><FineCalculator/></div><p className="lead" style={{ marginTop: 28, maxWidth: 760 }}>No guarantee. Proof instead.</p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
-        <a className="btn" href="#scanner">Free scan</a>
-        <a className="btn ghost" href="#pricing">Plans</a>
+        <a className="btn" href="/#scanner">Free scan</a>
+        <a className="btn ghost" href="/pricing">Plans</a>
       </div>
     </div></section>
   );
@@ -115,7 +115,7 @@ export function MalwareSection({ onCallback }) {
           <div style={{ display: "flex", gap: 8, padding: "0 20px 20px", flexWrap: "wrap", alignItems: "center" }}>
             <span className="mono dim" style={{ fontSize: 12 }}>● AUTO-LOOP · {sc.meter}</span>
             <span style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
-              <a className="btn small" href="#scanner">Scan free</a>
+              <a className="btn small" href="/#scanner">Scan free</a>
               <button className="btn ghost small" onClick={onCallback}>Callback</button>
             </span>
           </div>
@@ -129,7 +129,7 @@ export function MalwareSection({ onCallback }) {
                 <span className="dim"> {text}</span>
                 <div className="grey" style={{ fontSize: 11 }}>{(i + 1) * 7}s ago · demo</div>
               </div>))}
-            <p className="ssh-cmd">vigila@shield:~$ vigila watch --live <TermCaret /></p><a href="#pricing">Guard →</a>
+            <p className="ssh-cmd">vigila@shield:~$ vigila watch --live <TermCaret /></p><a href="/pricing">Guard →</a>
           </div>
         </div>
       </div>
@@ -189,7 +189,7 @@ export function AttackMap({ onCallback }) {
           <h3>{d[1]}</h3><p>{d[2]}</p>
           <p className="eyebrow" style={{ marginTop: 18 }}>THE FIX</p><p>{d[3]}</p>
           <p className="grey mono" style={{ fontSize: 12 }}>{d[4]}</p>
-          <a className="btn small" href="#scanner" style={{ marginTop: 10 }}>Scan mine</a>
+          <a className="btn small" href="/#scanner" style={{ marginTop: 10 }}>Scan mine</a>
         </div>
       </div>
     </div></section>

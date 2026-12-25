@@ -10,13 +10,12 @@ import { BLOG_POSTS } from "../lib/blog";
 import { AI_PROBLEMS, STEPS, TEAM, PLANS, FAQS, STACKS, RISK } from "../components/data";
 import { GdprSection, MalwareSection, AttackMap, Eyebrow, fade, Odometer, CopyBtn } from "../components/sections";
 import CodeBlock from "../components/CodeBlock";
-import DocsEditorial from "../components/DocsEditorial";
 import GlyphBackground from "../components/GlyphBackground";
 import RiskCharts from "../components/RiskCharts";
 import LogoMarquee from "../components/LogoMarquee";
 import GridRise from "../components/GridRise";
 import { AsciiBanner, AsciiLogo, PromptText } from "../components/Terminal";
-import { CornerLetters, PillNav, SecHead, IndexSection } from "../components/DragonflyFrame";
+import { BaseNav, BaseFooter } from "../components/BaseNav";
 
 async function postLead(payload) {
   const r = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
@@ -205,8 +204,7 @@ export default function Page() {
 
   return (<>
     <motion.div className="progress" style={{ scaleX: progress }} />
-    <CornerLetters />
-    <PillNav onCallback={() => setCallback({})} />
+    <BaseNav onCallback={() => setCallback({})} />
 
     {/* HERO + SCANNER — centered clone of Muse preview */}
     <div className="hero" id="top">
@@ -216,10 +214,9 @@ export default function Page() {
       <div className="hero-shade" aria-hidden="true" />
       <div className="hero-in" id="scanner">
         <div className="hero-text">
-          <div className="hero-single-logo"><AsciiLogo /><span className="hero-wordmark">VIGILA</span></div>
-          <p className="hero-eyebrow"><span className="hero-eyebrow-dot" aria-hidden="true" />CYBERSECURITY · GDPR · AI-BUILT SITES</p>
-          <h1 className="hero-h1">See every <span className="hl glitch-flaw" data-text="flaw">flaw</span>. Before they do.</h1>
-          <motion.p className="hero-lead" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.52, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>Free scan · 45 passive checks · score in ~30s. Senior fixes from €490/month.</motion.p>
+          <p className="hero-eyebrow"><span className="hero-eyebrow-dot" aria-hidden="true" />CYBERSECURITY FOR AI-BUILT WEBSITES</p>
+          <h1 className="hero-h1">See every <span className="hl glitch-flaw" data-text="flaw">flaw</span><br/>before an attacker<br/>— or a regulator —<br/>does.</h1>
+          <motion.p className="hero-lead" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.52, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>Free scan. Real score. Senior fixes from €490/month.</motion.p>
           <motion.div className="hero-formwrap" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.62, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <p className="hero-prompt"><b>$</b> vigila scan <span className="grey">{"// your website domain"}</span> <span className="caret" /></p>
             <form className="scanbox" onSubmit={runScan}>
@@ -228,7 +225,7 @@ export default function Page() {
             </form>
             <div className="hero-secondary">
               <button className="btn ghost hero-sec-btn" type="button" onClick={() => setCallback({})}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>Free callback</button>
-              <button className="btn ghost hero-sec-btn" type="button" onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>View pricing</button>
+              <button className="btn ghost hero-sec-btn" type="button" onClick={() => window.location.assign("/pricing")}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>View pricing</button>
             </div>
             <p className="hero-trust"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Passive. Nothing installed.</p>
           </motion.div>
@@ -260,7 +257,7 @@ export default function Page() {
                 </div>
                 <div style={{ marginLeft: "auto", display: "flex", gap: 8, flexWrap: "wrap" }}>
                   <button className="btn small" onClick={() => setCallback({ topic: `Unlock my scan findings — ${res.domain} (${res.score}/100, ${res.problems} problems)` })}>Unlock on call</button>
-                  <button className="btn ghost small" onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}>Activate cover</button><button className="btn ghost small" onClick={downloadReport}>Preview</button>
+                  <button className="btn ghost small" onClick={() => window.location.assign("/pricing")}>Activate cover</button><button className="btn ghost small" onClick={downloadReport}>Preview</button>
                 </div>
               </div>
               <div className="bar" style={{ margin: "18px 0" }}><i className={res.score >= 75 ? "good" : res.score >= 55 ? "mid" : ""} style={{ width: res.score + "%" }} /></div>
@@ -282,7 +279,7 @@ export default function Page() {
                     <p><b>{res.lockedCount} more problem{res.lockedCount === 1 ? "" : "s"} locked.</b> Unlocked on your call.</p>
                     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                       <button className="btn small" onClick={() => setCallback({ topic: `Unlock my scan findings — ${res.domain} (${res.score}/100, ${res.problems} problems)` })}>Book free call</button>
-                      <button className="btn ghost small" onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}>Activate</button>
+                      <button className="btn ghost small" onClick={() => window.location.assign("/pricing")}>Activate</button>
                     </div>
                   </div>
                 </div>)}
@@ -301,10 +298,7 @@ export default function Page() {
       </div>
     </div>
 
-    <IndexSection />
     <MalwareSection onCallback={() => setCallback({})} />
-
-    <SecHead n="01" title="GDPR fines" />
     <GdprSection />
 
     {/* PROBLEM */}
@@ -320,7 +314,6 @@ export default function Page() {
     </div></section>
 
     {/* HOW */}
-    <SecHead n="02" title="How it works" />
     <section id="fixes" className="cr-feature cr-alt"><div className="wrap">
       <p className="cr-num">02 · VIGILA FIX</p><motion.div {...fade}><h2>Scan. Fix. Monitor.</h2></motion.div>
       <div className="timeline" style={{ marginTop: 40, maxWidth: 760 }}>
@@ -337,7 +330,6 @@ export default function Page() {
     </div></section>
 
     {/* CODE */}
-    <SecHead n="04" title="VIGILA Agent" />
     <section id="agent" className="glyph-section cr-feature"><GlyphBackground /><div className="wrap">
       <p className="cr-num">[04] // VIGILA AGENT</p><motion.div {...fade}><h2>Install the agent. Intercept every flaw.</h2></motion.div>
       <p className="dim" style={{ maxWidth: 720 }}>The VIGILA Agent is not a downloadable file. It is installed for a domain you own or may audit, after authorization checks — then it runs the GDPR-specialist analysis, finds the vulnerabilities across your domain and intercepts every flaw into one prioritized queue of corrections. Preview it live in the terminal, then enroll your domain.</p>
@@ -355,9 +347,6 @@ export default function Page() {
       
     </div></section>
 
-    {/* DOCS EDITORIALE — clone Space v37 */}
-    <SecHead n="05" title="Docs" />
-    <DocsEditorial />
 
     {/* SURFACES */}
     <section><div className="wrap">
@@ -420,7 +409,6 @@ export default function Page() {
     </div></section>
 
     {/* ASCII SCANNER — main ASCII field, mid-landing */}
-    <SecHead n="03" title="Live terminal" />
     <section id="ascii-scanner" style={{ padding: 0 }}>
       <div className="ascii-panel">
         <div className="ascii-bg circuit-bg" aria-hidden="true">
@@ -441,7 +429,6 @@ export default function Page() {
     </section>
 
     {/* TEAM */}
-    <SecHead n="07" title="Senior team" />
     <section id="team"><div className="wrap">
       <motion.div {...fade}><h2>Team.</h2></motion.div>
       <motion.div {...fade} className="visual"><Image src="/editorial/section-team.webp" alt="Senior security team reviewing a European threat map in a dark operations room" width={1200} height={525} sizes="(max-width:900px) 100vw, 1080px" loading="lazy" /></motion.div>
@@ -454,13 +441,12 @@ export default function Page() {
       </div>
       <div className="card" style={{ marginTop: 16, display: "flex", gap: 20, alignItems: "center", flexWrap: "wrap" }}>
         <p style={{ flex: 1, minWidth: 260 }}>Fines reach <b style={{ color: "#fff" }}>€20M / 4%</b>.</p>
-        <a className="btn" href="#pricing">See plans</a>
+        <a className="btn" href="/pricing">See plans</a>
         <button className="btn ghost" onClick={() => setCallback({})}>Free callback</button>
       </div>
     </div></section>
 
     {/* TRUST + ENTERPRISE */}
-    <SecHead n="08" title="Trust" />
     <section id="trust" className="cr-feature cr-alt"><div className="wrap"><p className="cr-num">04 · VIGILA TRUST</p>
       <div className="grid g2" style={{ gap: 56, alignItems: "start" }}>
         <motion.div {...fade}>
@@ -515,7 +501,6 @@ export default function Page() {
     <RiskSection />
 
     {/* PRICING */}
-    <SecHead n="06" title="Pricing" />
     <section id="pricing" className="cr-pricing"><div className="wrap"><p className="cr-num">05 · PRICING</p>
       <motion.div {...fade}><h2>Senior cover.</h2></motion.div>
       <div className="grid g4" style={{ marginTop: 32 }}>
@@ -537,21 +522,18 @@ export default function Page() {
         <h2 className="mono" style={{ fontSize: "clamp(32px,5vw,48px)", fontWeight: 400, letterSpacing: "-.05em" }}>Monthly cover?</h2>
         <p className="lead" style={{ margin: "0 auto 28px", maxWidth: 440 }}>Guard · €990/month.</p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <a className="btn mono" href="#pricing" style={{ textTransform: "uppercase" }}>See Guard</a>
+          <a className="btn mono" href="/pricing" style={{ textTransform: "uppercase" }}>See Guard</a>
           <button className="btn ghost mono" style={{ textTransform: "uppercase" }} onClick={() => setCallback({ plan: "Guard" })}>Book callback</button>
         </div>
       </motion.div>
     </div></section>
-
-    <SecHead n="09" title="Blog" />
     <section id="blog" className="glyph-section"><GlyphBackground /><div className="wrap"><h2>Threat blog.</h2><p className="lead">Real news. Verified sources.</p><div className="grid g3" style={{marginTop:32}}>{BLOG_POSTS.slice(0,3).map(p=><article className="card blog-card" key={p.slug}><a href={`/blog/${p.slug}`}><Image className="blog-img" src={p.image} alt={p.alt} width={1000} height={562} sizes="(max-width:900px) 100vw, 340px" loading="lazy"/></a><div className="blog-body"><span className="tag orange">{p.category}</span><p className="grey mono">{p.date} · {p.source}</p><h3><a href={`/blog/${p.slug}`}>{p.title}</a></h3><p>{p.excerpt}</p></div></article>)}</div><p style={{marginTop:24}}><a className="btn ghost" href="/blog">All news →</a></p></div></section>
     {/* FAQ */}
-    <SecHead n="10" title="FAQ" />
     <section id="faq"><div className="wrap"><div className="faq">
       <div className="faq-left">
         <h2>Questions.</h2>
         <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 20 }}>
-          <a className="btn" href="#scanner">Free scan</a><a href="#pricing">Pricing →</a>
+          <a className="btn" href="#scanner">Free scan</a><a href="/pricing">Pricing →</a>
         </div>
       </div>
       <Accordion numbered items={FAQS} />
@@ -634,29 +616,7 @@ export default function Page() {
         <button className="pill" style={{ position: "relative" }} onClick={() => setCallback({ topic: "Vulnerability disclosure" })}>Contact team →</button>
       </div>
     </div></section>
-    <footer>
-      <LiquidAscii className="liquid-ascii footer-liquid" cellSize={8} fillHeight={0.25} cursorForce={110} curl={0.49} flipRatio={0.43} />
-      <div className="wrap footer-in">
-      <div className="footer-grid">
-        <div className="footer-brand">
-          <a className="logo logo-footer" href="#top" aria-label="VIGILA home"><img className="mark" src="/vigila-logo.png" alt="" aria-hidden="true" width="42" height="37" /><span className="glitch" data-text="VIGILA">VIGILA</span></a>
-          <p>Cybersecurity and GDPR, in plain English. Free scan first.</p><AsciiLogo opacity={0.9} /><AsciiBanner size="sm" opacity={0.8} />
-          <button className="btn ghost small ask-ai" onClick={() => setChatOpen(true)} aria-label="Ask VIGILA AI">✦ Ask AI</button>
-          <p className="small">© 2026 VIGILA</p>
-        </div>
-        <nav className="footer-col" aria-label="Scan"><h4>Scan</h4><a href="#top">Free scan</a><a href="#malware">Attacks</a><a href="#attack-surface">Surface</a><a href="#gdpr">Fines</a></nav>
-        <nav className="footer-col" aria-label="Service"><h4>Service</h4><a href="#fixes">Process</a><a href="#team">Team</a><a href="#pricing">Pricing</a><a href="#contact">Callback</a></nav>
-        <nav className="footer-col" aria-label="Company"><h4>Company</h4><a href="/about">About</a><a href="/services">Services</a><a href="/careers">Careers</a><a href="/contact">Contact</a><a href="#faq">FAQ</a><button onClick={() => setBrief(true)}>View pricing</button></nav>
-        <nav className="footer-col" aria-label="Legal"><h4>Legal</h4><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookie</a><a href="/licenses">Licenses</a></nav>
-      </div>
-      <div className="footer-strip">
-        <button onClick={() => setChatOpen(true)}>✦ Ask AI</button>
-        <a href="#scanner">Free scan</a>
-        <button onClick={() => setCallback({})}>Free callback</button>
-        <a href="/blog">Threat news</a>
-      </div>
-      <p className="small footer-note">Own sites only.</p><div className="cr-wordmark" aria-hidden="true">VIGILA</div>
-    </div></footer>
+    <BaseFooter />
 
     {callback && <CallbackModal init={callback} close={() => setCallback(null)} onDone={() => { leadDone.current = true; }} />}
     {brief && <BriefModal close={() => setBrief(false)} onDone={() => { leadDone.current = true; }} />}
@@ -676,7 +636,7 @@ export default function Page() {
           {scanAlert.lockedCount > 0 && <p className="scan-alert-finding"><span className="warn">[LOCKED]</span> {scanAlert.lockedCount} more finding{scanAlert.lockedCount === 1 ? "" : "s"} — evidence and fixes unlock on the call.</p>}
           <div className="scan-alert-ctas">
             <button className="btn" onClick={() => { setScanAlert(null); setCallback({ topic: `Scan results review — ${scanAlert.domain} (${scanAlert.score}/100, ${scanAlert.problems} problems)` }); }}>Unlock on call</button>
-            <button className="btn ghost" onClick={() => { setScanAlert(null); document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" }); }}>Activate</button>
+            <button className="btn ghost" onClick={() => { setScanAlert(null); window.location.assign("/pricing"); }}>Activate</button>
             <button className="btn ghost" onClick={downloadReport}>Preview</button>
             <button className="btn ghost" onClick={() => setScanAlert(null)}>Close</button>
           </div>
@@ -708,7 +668,6 @@ function ContactForm({ scannedDomain, onCallback, onDone }) {
     catch (err) { setState({ s: "error", error: err.message }); }
   }
   return (<>
-    <SecHead n="11" title="Contact" />
     <section id="contact"><div className="wrap">
       <div className="grid g2" style={{ gap: 56, alignItems: "start" }}>
         <motion.div {...fade}>

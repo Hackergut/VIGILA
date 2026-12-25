@@ -91,22 +91,21 @@ copy, prices.
 | `--accent` | `#ff6b00` | the only accent — VIGILA orange |
 | `--warn` | `#ff9e45` | orange highlight step |
 
-Layout setup (Dragonfly-style structure, VIGILA identity — pattern only,
-never Dragonfly copy, artwork or branding): black ASCII hero with **one**
-exact ASCII logo (no duplicate banner), fixed serif corner letters
-V · G · L · A framing the viewport, central pill nav with the exact logo,
-orange dots and MENU opening the SEC index, numbered sections
-SEC-01…SEC-11 with orange number and centred title, an editorial Index
-(SEC-00) with hairline rows and orange hover, original orange `#ff6b00`
-on a single black base. Earlier Tailcast layout logic (alternating
-sections, 1200px container, centred pricing, Guard card raised) stays
-underneath where it does not conflict. Radius scale 6 / 12 / 24px, pill
-badges and CTAs. OpenMono only for terminals and micro-labels.
+Base template (the approved screenshot, one layout stack everywhere):
+sticky black navbar — exact logo + VIGILA, sector links Problem · Process ·
+Attacks · Fines · Services · About · Pricing · FAQ · Blog · Contact,
+Free callback outline + Free scan white pill — ASCII hero
+"See every flaw before an attacker — or a regulator — does.", scan form,
+then ordered sections following the same line. No corner letters, no pill
+nav, no SEC index. Radius scale 6 / 12 / 24px, pill badges and CTAs.
+OpenMono only for terminals and micro-labels.
+
+Every sector has its own directory and page (see Pages). Documentation
+lives only on `/docs` — never on the landing page.
 
 The logo is the exact official mark — two orange wings forming a V —
-used naked, never redrawn, recoloured, boxed or bordered. ASCII versions
-in the hero, terminals and footer trace that same shape — exactly one
-ASCII logo in the hero, never a duplicated banner above or below it. The hero ASCII
+used naked, never redrawn, recoloured, boxed or bordered. ASCII versions in terminals and footer trace that same shape; the hero
+carries no duplicated ASCII logo (the exact logo sits in the navbar). The hero ASCII
 fades with a radial mask (`130% 100% at 50% 34%`): delineated grey steps,
 orange signal, no hard cut line on desktop or mobile.
 
@@ -116,12 +115,19 @@ orange signal, no hard cut line on desktop or mobile.
 
 | Route | What |
 |---|---|
-| `/` | Hero scan, Agent, services, pricing, sanctions calculator, blog, FAQ, callback |
+| `/` | Landing: hero scan, problem, process, Agent, pricing, blog, FAQ, callback — no documentation |
+| `/problem` | Six flaws AI-built sites ship with |
+| `/process` | Scan → findings → fix → monitoring |
+| `/attacks` | Live attack simulations + attack surface |
+| `/fines` | GDPR fines, 2027 AI Act / CRA |
+| `/services` | Audit & Fix, Shield, Guard, Sentinel, Agent |
 | `/about` | Who VIGILA is, honest trust model |
-| `/services` | Audit & Fix, Shield, Guard, Sentinel |
+| `/pricing` | Plans, excl. VAT |
+| `/faq` | Plain-English answers |
 | `/blog` | Real cybersecurity and GDPR news, sourced |
-| `/careers` | Open roles |
 | `/contact` | Callback and contact |
+| `/docs` | Documentation only: Agent install, scopes, checks, severity, GDPR checklist |
+| `/careers` | Open roles |
 | `/privacy` `/terms` `/cookies` `/licenses` | Legal pages |
 
 Pricing shown on the site: Audit & Fix from €2,490 · Shield €490/mo ·
@@ -153,8 +159,10 @@ renders; lead storage reports itself unconfigured instead of faking success.
 ## Project structure
 
 ```text
-app/            Next.js routes (home, about, services, blog, legal, api)
-components/     Shell, Terminal (ASCII logo/neofetch), charts, effects
+app/            Next.js routes — one directory per sector (problem, process,
+               attacks, fines, services, about, pricing, faq, blog, contact,
+               docs, careers, legal, api)
+components/     BaseNav/BaseFooter, Shell, Terminal, DocsEditorial (/docs only)
 lib/            scanner, leads, blog, legal content
 public/         exact logo, fonts, editorial images, robots, sitemap
 .commandcode/   Command Code project skills
