@@ -107,3 +107,20 @@ score, grade, target URL and coverage metadata. It must not infer counts from
 the UI teaser response. Specialist analysis must preserve scanner IDs and
 evidence provenance; unsupported claims are marked unknown, not filled in
 by model inference.
+
+## CLI automation contract
+
+The CLI emits a versioned JSON envelope (schemaVersion 1.0.0) with scanner metadata, a stable target block, summary counts, findings and, in full mode, checks, category scores, inventory and limitations. Query strings and fragments are stripped from reported target URLs, and sensitive response headers such as Set-Cookie, Cookie and Authorization are redacted.
+
+CI integrations can use:
+- --fail-under 70: exit with status 2 when the score is below 70.
+- --fail-on high: exit with status 2 for critical or high findings.
+- --json: print the versioned JSON envelope to stdout.
+- --json-file path.json or --out directory: write a machine-readable report.
+- --html report.html: write the human-readable report.
+
+Exit status 0 means the selected thresholds passed, 1 means the scan or arguments failed, and 2 means a configured quality/security threshold failed. The scanner is passive; a clean result is not a guarantee that the target is secure or GDPR-compliant.
+
+## Evidence provenance
+
+Scanner observations retain their stable scanner ID and evidence status. Specialist agents must preserve those IDs, distinguish observed evidence from missing evidence and manual verification, justify confidence, and avoid inventing affected versions, CVEs, exploitability or source-code locations. Remediation examples must be labelled illustrative when the target codebase was not provided.
