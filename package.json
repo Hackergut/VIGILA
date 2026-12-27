@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test:worker": "python3 -m unittest discover -s worker/zap-baseline -p 'test_*.py'"
+    "test:worker": "python3 -m unittest discover -s worker/zap-baseline -p 'test_*.py'",
+    "test:security": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "5.100.10",
