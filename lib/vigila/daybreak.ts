@@ -18,6 +18,13 @@ const RequestSchema = z.object({
 const CYBER_MODELS = new Set(["gpt-6-cyber", "gpt-6.2-cyber", "gpt-5.6-cyber"]);
 
 function redactEvidence(value: unknown): unknown {
+  if (typeof value === "string") {
+    return value
+      .replace(/Bearer\s+[A-Za-z0-9._~+/-]+=*/gi, "Bearer [REDACTED]")
+      .replace(/(?:sk|rk)-[A-Za-z0-9_-]{16,}/g, "[REDACTED_API_KEY]")
+      .replace(/((?:password|passwd|secret|api[_-]?key|access[_-]?token)\s*[:=]\s*)[^\s,;]+/gi, "$1[REDACTED]")
+      .replace(/((?:set-cookie|cookie)\s*:\s*)[^\r\n]+/gi, "$1[REDACTED]");
+  }
   if (Array.isArray(value)) return value.map(redactEvidence);
   if (!value || typeof value !== "object") return value;
   const output: Record<string, unknown> = {};
