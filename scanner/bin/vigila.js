@@ -17,8 +17,8 @@ function help(){console.log(logo()+`vigila@shield\nVIGILA CLI ${VERSION} — GDP
 Passive and safe: no exploitation, brute force, login attempts or form submission.
 
 Usage:
-  vigila scan <domain> [--full|--teaser] [--json] [--html report.html] [--out directory]
-           [--fail-under 70] [--fail-on critical|high|medium|low]
+  vigila scan <domain> [--full|--teaser] [--json] [--json-file report.json]
+           [--html report.html] [--out directory] [--fail-under 70] [--fail-on critical|high|medium|low]
   vigila headers <domain> [--json]
   vigila dns <domain> [--json]
   vigila sandbox [scenario]
@@ -44,7 +44,8 @@ try{
   if(!arg)throw new Error("Usage: vigila scan <domain>");
   console.error(`VIGILA scanning ${arg} (passive, 44 checks) …`);
   const r=await scanSite(arg); const outDir=opt("out"); let htmlPath=opt("html"); let jsonPath=opt("json-file");
-  const report=makeCliReport(r,{full,generatedAt:r.scannedAt||new Date().toISOString()});\n  const fullReport=makeCliReport(r,{full:true,generatedAt:r.scannedAt||new Date().toISOString()});
+  const report=makeCliReport(r,{full,generatedAt:r.scannedAt||new Date().toISOString()});
+  const fullReport=makeCliReport(r,{full:true,generatedAt:r.scannedAt||new Date().toISOString()});
   if(outDir){await mkdir(outDir,{recursive:true});const safe=r.domain.replace(/[^a-z0-9.-]/gi,"_");
    htmlPath||=path.join(outDir,`vigila-${safe}.html`); jsonPath||=path.join(outDir,`vigila-${safe}.json`);}
   if(htmlPath){await mkdir(path.dirname(path.resolve(htmlPath)),{recursive:true});
