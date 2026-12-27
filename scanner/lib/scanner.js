@@ -164,6 +164,7 @@ export async function fetchSafe(url, ms = 8000, method = "GET") {
   let current = url;
   for (let hop = 0; hop <= 3; hop++) {
     const u = new URL(current);
+    u.hostname = u.hostname.replace(/\.$/, "");
     if (!["http:","https:"].includes(u.protocol)) throw new Error("Only http and https sites can be scanned.");
     if (u.username || u.password) throw new Error("URLs with embedded credentials cannot be scanned.");
     if ((u.protocol === "https:" && u.port && u.port !== "443") ||
