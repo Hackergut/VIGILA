@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isPrivateIp, parseCookie, stripHtml } from "../lib/scanner.js";
+import { createPinnedLookup, isPrivateIp, parseCookie, resolvePublicHost, stripHtml } from "../lib/scanner.js";
 import { escapeHtml, renderHtmlReport } from "../lib/report.js";
 
 test("private IP guard", () => {
@@ -12,6 +12,8 @@ test("private IP guard", () => {
   assert.equal(isPrivateIp("198.51.100.8"), true);
   assert.equal(isPrivateIp("198.18.0.1"), true);
   assert.equal(isPrivateIp("2001:db8::1"), true);
+  assert.equal(isPrivateIp("2001:0::1"), true);
+  assert.equal(isPrivateIp("2002:c0a8:0101::1"), true);
   assert.equal(isPrivateIp("fc00::1"), true);
   assert.equal(isPrivateIp("2606:4700:4700::1111"), false);
 });
@@ -48,4 +50,42 @@ test("CLI banner is the single traced two-wing mark, no alternate V", async () =
   assert.match(bin, /▐██████▌ {20}▐██████▌/); // vertical inner notch, wings apart
   assert.match(bin, /▝▀▘ {6}▝▛▘/); // separated bottom tips
   assert.doesNotMatch(bin, /▀▌ {4}▐▀/); // old converging-V variant removed
+});
+
+test("DNS resolution rejects mixed public and private answers", async () => {
+  await assert.rejects(
+    resolvePublicHost("example.com", async () => [
+      { address: "93.184.216.34", family: 4 },
+      { address: "127.0.0.1", family: 4 },
+    ]),
+    /Only public websites/
+  );
+});
+
+test("DNS resolution returns the exact validated addresses", async () => {
+  const calls = [];
+  const records = await resolvePublicHost("EXAMPLE.COM.", async (host, options) => {
+    calls.push({ host, options });
+    return [{ address: "93.184.216.34", family: 4 }];
+  });
+  assert.deepEqual(records, [{ address: "93.184.216.34", family: 4 }]);
+  assert.deepEqual(calls, [{ host: "example.com", options: { all: true, verbatim: true } }]);
+});
+
+test("pinned lookup never asks the system resolver for a fresh address", async () => {
+  const lookup = createPinnedLookup({ address: "93.184.216.34", family: 4 });
+  const single = await new Promise((resolve, reject) => {
+    lookup("attacker-controlled.example", {}, (error, address, family) => {
+      if (error) reject(error);
+      else resolve({ address, family });
+    });
+  });
+  const all = await new Promise((resolve, reject) => {
+    lookup("attacker-controlled.example", { all: true }, (error, records) => {
+      if (error) reject(error);
+      else resolve(records);
+    });
+  });
+  assert.deepEqual(single, { address: "93.184.216.34", family: 4 });
+  assert.deepEqual(all, [{ address: "93.184.216.34", family: 4 }]);
 });
