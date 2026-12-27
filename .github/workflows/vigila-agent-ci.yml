@@ -34,9 +34,28 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      # Temporary bootstrap: regenerate the lock from the committed manifest.
+      # The generated lock is uploaded as an artifact for maintainer review/commit.
+      - name: Regenerate npm lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: npm ci
+      - name: Dependency vulnerability snapshot
+        run: npm audit --json > npm-audit.json || true
+      - name: Dependency licence inventory
+        run: npx --yes license-checker --production --json --out dependency-licenses.json
       - run: npm --prefix scanner test
       - run: npm run test:security
       - run: npm run build
         env:
           VIGILA_AGENT_MODEL: gpt-6
+      - name: Upload generated dependency audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vigila-dependency-audit
+          path: |
+            package-lock.json
+            npm-audit.json
+            dependency-licenses.json
+          if-no-files-found: warn
+          retention-days: 14
