@@ -7,11 +7,15 @@ import socket
 import subprocess
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse
 
 TOKEN = os.environ.get("VIGILA_ZAP_WORKER_TOKEN", "")
 ALLOWED = {x.strip().lower() for x in os.environ.get("VIGILA_ALLOWED_DOMAINS", "").split(",") if x.strip()}
 MAX_BODY = 4096
+
+# Fail closed until deployment supplies network-level egress controls that
+# block private/reserved IPs and restrict redirects to approved hosts.
+def egress_policy_ready():
+    return os.environ.get("VIGILA_ZAP_EGRESS_POLICY", "") == "allowlisted-hosts-only"
 
 def validate_domain(value):
     host = str(value or "").strip().lower().rstrip(".")
@@ -49,6 +53,9 @@ class Handler(BaseHTTPRequestHandler):
         supplied = self.headers.get("authorization", "").removeprefix("Bearer ").strip()
         if not TOKEN or not hmac.compare_digest(supplied, TOKEN):
             return self.respond(401, {"error": "unauthorized"})
+        if not egress_policy_ready():
+            return self.respond(503, {"error": "scan_worker_disabled_until_egress_isolation_is_configured"})
+
         try:
             length = int(self.headers.get("content-length", "0"))
             if length <= 0 or length > MAX_BODY:
