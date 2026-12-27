@@ -16,45 +16,24 @@ const runPassiveScan = tool({
   async execute({ domain }) {
     const authorizedDomain = await assertAuthorizedDomain(domain);
     const result = await scanSite45(authorizedDomain);
+    const findings = Array.isArray(result.findings) ? result.findings : [];
+    const counts = { critical: 0, high: 0, medium: 0, low: 0, ok: 0 };
+    for (const finding of findings) {
+      const severity = finding.severity;
+      if (Object.hasOwn(counts, severity)) counts[severity] += 1;
+    }
     return {
-      ok: result.ok,
+      ok: result.ok === true,
       domain: result.domain,
+      finalUrl: result.finalUrl,
       score: result.score,
       grade: result.grade,
-      counts: result.counts,
-      findings: result.findings,
+      problems: result.problems,
+      counts,
+      findings,
       meta: result.meta,
+      coverage: { checks: result.meta?.checks ?? findings.length, mode: "passive", scanner: "VIGILA 45-check" },
     };
-  },
-});
-
-const runZapBaseline = tool({
-  name: "run_zap_baseline",
-  description:
-    "Run OWASP ZAP Baseline passive spider and passive rules on a verified allowlisted domain. This is not an active exploit scan.",
-  parameters: z.object({ domain: z.string().min(3).max(253) }),
-  async execute({ domain }) {
-    const authorizedDomain = await assertAuthorizedDomain(domain);
-    const endpoint = process.env.VIGILA_ZAP_WORKER_URL;
-    const token = process.env.VIGILA_ZAP_WORKER_TOKEN;
-    if (!endpoint || !token) {
-      throw new Error("OWASP ZAP worker is not configured. Set VIGILA_ZAP_WORKER_URL and VIGILA_ZAP_WORKER_TOKEN.");
-    }
-
-    const response = await fetch(new URL("/scan", endpoint), {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ domain: authorizedDomain, profile: "baseline" }),
-      signal: AbortSignal.timeout(210_000),
-      cache: "no-store",
-    });
-    if (!response.ok) {
-      throw new Error(`ZAP worker failed with HTTP ${response.status}.`);
-    }
-    return response.json();
   },
 });
 
@@ -63,12 +42,13 @@ export const scannerAgent = new Agent({
   model,
   instructions: `
 You operate VIGILA's authorized passive scanning workflow.
-Always run the VIGILA 45-check scanner first. Run ZAP Baseline only
-when the ZAP worker is configured and the domain passed authorization.
+Run only the VIGILA 45-check passive scanner in this synchronous agent flow.
+Do not invoke container scanners here: long-running tools must be dispatched
+through a durable scan-job queue with tenant authorization and cancellation.
 Do not use active scans, exploit payloads, brute force, or denial of service.
 Return only observed results; label scanner errors and unknowns explicitly.
 `,
-  tools: [runPassiveScan, runZapBaseline],
+  tools: [runPassiveScan],
 });
 
 export const securityAgent = new Agent({
