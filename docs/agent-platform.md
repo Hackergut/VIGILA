@@ -124,3 +124,33 @@ Exit status 0 means the selected thresholds passed, 1 means the scan or argument
 ## Evidence provenance
 
 Scanner observations retain their stable scanner ID and evidence status. Specialist agents must preserve those IDs, distinguish observed evidence from missing evidence and manual verification, justify confidence, and avoid inventing affected versions, CVEs, exploitability or source-code locations. Remediation examples must be labelled illustrative when the target codebase was not provided.
+
+
+## OpenAI Daybreak — internal-only integration
+
+VIGILA includes a separately gated internal Daybreak analysis endpoint at
+POST /api/internal/daybreak. It is protected by VIGILA_DAYBREAK_INTERNAL_TOKEN,
+requires a verified allowlisted domain, accepts bounded scanner evidence,
+redacts secret-like fields, and creates an Agents API session with
+access_programs.cyber set to daybreak_red.
+
+Required environment:
+- OPENAI_API_KEY: key from the approved, named, non-default internal API project.
+- VIGILA_DAYBREAK_ENABLED=1: leave disabled until the API organization and project are approved and enabled.
+- VIGILA_DAYBREAK_MODEL: gpt-6-cyber by default; gpt-6.2-cyber requires separate model approval.
+- VIGILA_DAYBREAK_PROGRAM=daybreak_red.
+- VIGILA_DAYBREAK_INTERNAL_TOKEN: high-entropy service token.
+
+Daybreak must remain restricted to VIGILA personnel doing authorised work on
+assets VIGILA owns or is explicitly authorised to assess. It must not be used
+for VIGILA customer-facing workflows, customer traffic, external users,
+third-party access, or as a service exposed to customers. Do not connect this
+route to the public dashboard or customer scan pipeline. Use a separate
+standard-safeguards model path for customer-facing analysis. Daybreak approval
+does not itself grant model access, Zero Data Retention, or GPT-6.2 Cyber
+approval. For ZDR projects, Cyber models require validated Private Safety
+Processing. Review OpenAI's current Daybreak Trusted Access documentation
+before enabling this endpoint.
+
+The route currently creates a dedicated Agents API session for the supplied
+evidence; it does not run scanners or execute tools inside the session.
