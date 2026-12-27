@@ -52,13 +52,14 @@ This is the release gate for the first public VIGILA Community release. Items ar
 
 ## Current known blockers
 
-- **Build blocker — npm lockfile drift:** root `package.json` declares `@openai/agents` and `zod`, but the root package entry in `package-lock.json` does not. `npm ci` requires the manifest and lockfile to agree. Regenerate and commit the lockfile with npm before relying on CI or publishing.
-- **High priority — DNS rebinding / SSRF TOCTOU:** the scanner resolves and checks DNS answers before calling the HTTP client, but the subsequent request resolves the hostname again. The ZAP worker similarly validates DNS before launching ZAP, which then performs its own resolution. Pin the validated address for the actual connection or enforce equivalent network-level egress controls before exposing scans to untrusted users. Add regression tests for rebinding and redirects.
+- **Build blocker — npm lockfile drift:** root `package.json` declares `@openai/agents` and `zod`, but the committed lockfile does not fully represent the manifest. CI now regenerates a candidate lockfile and uploads it as an artifact, but that generated file must be reviewed and committed before release.
+- **Scanner DNS rebinding mitigation implemented:** every HTTP/HTTPS hop now resolves all A/AAAA answers, rejects the hostname if any answer is non-public, and pins the selected validated address to the actual Node HTTP/TLS connection. TLS probing uses the same pinned lookup. Regression tests cover mixed public/private DNS answers and the pinned resolver callback. CI must pass these tests before sign-off.
+- **ZAP worker intentionally fail-closed:** the worker returns HTTP 503 unless `VIGILA_ZAP_EGRESS_POLICY=allowlisted-hosts-only` is set. Do not set this variable until the hosting environment enforces private/reserved-IP egress blocking and restricts redirect destinations to the approved host. The flag is an operator attestation, not a firewall.
 - The Daybreak internal route had an incorrectly escaped Bearer-token regex. This was corrected on the readiness branch, extracted into a shared constant-time authorization helper, and covered by regression tests. It must remain disabled until the organization/project is approved.
-- The CLI README referenced a logo asset that is not present in the scanner package tree. Documentation and npm package contents are being corrected.
+- **Asset provenance blocker:** raster images and third-party logo components are inventoried in `docs/ASSET_PROVENANCE.md`; source and redistribution rights still need evidence or replacement.
 
 
 - Latest GitHub Actions runs for the readiness PR failed before any step executed: jobs report runner_id 0, no runner name and empty step lists. This affects both the application CI and the new security-audit workflow; it is a runner provisioning/infrastructure failure signal, not a test result. Re-run once GitHub assigns runners.
 - Root README now distinguishes the managed Agent from the Community CLI.
 - The root MIT license covers the repository, not just the scanner. The project must not market the current repository as scanner-only open core.
-- Dependency, asset provenance and Git-history secret audits have not yet been completed.
+- Dependency licence inventory is provisional until the lockfile is regenerated; the tracked raster assets still require provenance evidence. Full Git-history secret scan is not yet confirmed.
