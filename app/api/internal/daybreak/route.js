@@ -7,7 +7,7 @@ export const maxDuration = 60;
 
 function authorized(request) {
   const expected = process.env.VIGILA_DAYBREAK_INTERNAL_TOKEN;
-  const supplied = request.headers.get("authorization")?.replace(/^Bearer\\s+/i, "") ?? "";
+  const supplied = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
   if (!expected || !supplied) return false;
   const a = Buffer.from(expected);
   const b = Buffer.from(supplied);
