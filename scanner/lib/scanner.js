@@ -66,7 +66,7 @@ async function readCapped(res, cap = 512 * 1024) {
   return Buffer.concat(chunks.map(c => Buffer.from(c))).toString("utf8");
 }
 
-async function fetchSafe(url, ms = 8000, method = "GET") {
+export async function fetchSafe(url, ms = 8000, method = "GET") {
   let current = url;
   for (let hop = 0; hop <= 3; hop++) {
     const u = new URL(current);
