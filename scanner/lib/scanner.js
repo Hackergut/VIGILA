@@ -25,7 +25,7 @@ export function isPrivateIp(ip) {
   const first = Number.parseInt(parts[0] || "0", 16);
   if (first < 0x2000 || first > 0x3fff) return true;
   if (parts[0] === "2001" && (parts[1] === "db8" || Number.parseInt(parts[1] || "0", 16) <= 0x01ff)) return true;
-  if (parts[0] === "2002") return true; // 6to4 embeds an IPv4 destination
+  if (parts[0] === "2002" || parts[0] === "3fff") return true; // 6to4 and IPv6 documentation ranges
   return false;
 }
 
