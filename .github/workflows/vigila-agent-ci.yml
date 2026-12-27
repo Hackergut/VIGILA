@@ -12,7 +12,9 @@ on:
       - "scanner/**"
       - "package.json"
       - "package-lock.json"
-      - ".github/workflows/vigila-agent-ci.yml"
+      - ".github/workflows/**"
+      - "tests/**"
+      - "docs/**"
   push:
     branches: [feat/vigila-agent-platform, chore/opensource-readiness]
 
