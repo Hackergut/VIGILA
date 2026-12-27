@@ -1,0 +1,37 @@
+name: VIGILA agent platform CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "lib/vigila/**"
+      - "worker/zap-baseline/**"
+      - "db/migrations/**"
+      - "app/api/agent/**"
+      - "package.json"
+      - ".github/workflows/vigila-agent-ci.yml"
+  push:
+    branches: [feat/vigila-agent-platform]
+
+jobs:
+  worker-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s worker/zap-baseline -p 'test_*.py'
+
+  app-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm install
+      - run: npm run build
+        env:
+          VIGILA_AGENT_MODEL: gpt-6
