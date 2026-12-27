@@ -1,8 +1,9 @@
 import dns from "node:dns/promises";
 import net from "node:net";
+import http from "node:http";
 import https from "node:https";
 
-// VIGILA GDPR specialist scanner: 44 weighted passive checks = 100. No exploitation.
+// VIGILA GDPR specialist scanner: passive checks only. Every outbound target is DNS-pinned.
 
 export function isPrivateIp(ip) {
   if (net.isIPv4(ip)) {
@@ -19,12 +20,12 @@ export function isPrivateIp(ip) {
       (a===255 && b===255 && c===255 && d===255);
   }
   if (!net.isIPv6(ip)) return true;
-  // Only globally-routed IPv6 unicast (2000::/3) is accepted. This
-  // rejects loopback, link-local, ULA, multicast, mapped and reserved ranges.
-  const first = Number.parseInt(ip.split(":")[0] || "0", 16);
+  // Permit only global-unicast 2000::/3, excluding special-purpose/tunnel/documentation ranges.
+  const parts = ip.toLowerCase().split(":");
+  const first = Number.parseInt(parts[0] || "0", 16);
   if (first < 0x2000 || first > 0x3fff) return true;
-  const normalized = ip.toLowerCase();
-  if (normalized.startsWith("2001:db8:")) return true; // documentation range
+  if (parts[0] === "2001" && Number.parseInt(parts[1] || "0", 16) <= 0x01ff) return true;
+  if (parts[0] === "2002") return true; // 6to4 embeds an IPv4 destination
   return false;
 }
 
@@ -39,17 +40,108 @@ function isPublicHostname(host) {
   return /^[a-z]{2,63}$/.test(labels.at(-1));
 }
 
-export async function assertPublicHost(hostname) {
-  const h = String(hostname||"").trim().toLowerCase().replace(/\.$/,"");
-  if (!isPublicHostname(h)) {
+export async function resolvePublicHost(hostname, lookup = dns.lookup) {
+  const host = String(hostname || "").trim().toLowerCase().replace(/\\.$/, "");
+  if (!isPublicHostname(host)) {
     throw new Error("Only public websites can be scanned. Enter a valid public domain name, not an IP address or local host.");
   }
   let records;
-  try { records = await dns.lookup(h, { all: true }); }
-  catch { throw new Error("That domain could not be resolved. Check the spelling and try again."); }
-  if (!records.length || records.some(r => isPrivateIp(r.address))) {
+  try {
+    records = await lookup(host, { all: true, verbatim: true });
+  } catch {
+    throw new Error("That domain could not be resolved. Check the spelling and try again.");
+  }
+  if (!Array.isArray(records) || records.length === 0 ||
+      records.some(record => !record?.address || isPrivateIp(record.address))) {
     throw new Error("Only public websites can be scanned.");
   }
+  return records.map(record => ({
+    address: record.address,
+    family: record.family || (net.isIPv6(record.address) ? 6 : 4),
+  }));
+}
+
+// The HTTP client must use this resolver callback instead of resolving the hostname again.
+export function createPinnedLookup(record) {
+  return (_hostname, options, callback) => {
+    if (typeof options === "function") {
+      callback = options;
+      options = {};
+    }
+    if (options?.all) {
+      callback(null, [{ address: record.address, family: record.family }]);
+    } else {
+      callback(null, record.address, record.family);
+    }
+  };
+}
+
+export async function assertPublicHost(hostname) {
+  await resolvePublicHost(hostname);
+}
+
+async function requestPinned(url, method, record, ms, maxBytes = 512 * 1024) {
+  const transport = url.protocol === "https:" ? https : http;
+  const requestOptions = {
+    method,
+    agent: false,
+    lookup: createPinnedLookup(record),
+    headers: {
+      "user-agent": "VIGILA-Passive-Scanner/1.0 (+free site check)",
+      accept: "text/html,*/*",
+    },
+  };
+  if (url.protocol === "https:") requestOptions.servername = url.hostname;
+
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const req = transport.request(url, requestOptions, incoming => {
+      const chunks = [];
+      let total = 0;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        const headers = new Headers();
+        for (const [name, raw] of Object.entries(incoming.headers)) {
+          if (raw === undefined || name.toLowerCase() === "set-cookie") continue;
+          for (const value of Array.isArray(raw) ? raw : [raw]) headers.append(name, String(value));
+        }
+        for (const cookie of incoming.headers["set-cookie"] || []) headers.append("set-cookie", cookie);
+        resolve(new Response(Buffer.concat(chunks), {
+          status: incoming.statusCode || 502,
+          headers,
+        }));
+      };
+      incoming.on("data", chunk => {
+        if (settled) return;
+        const remaining = maxBytes - total;
+        if (remaining > 0) {
+          const part = chunk.length > remaining ? chunk.subarray(0, remaining) : chunk;
+          chunks.push(part);
+          total += part.length;
+        }
+        if (chunk.length > remaining) {
+          finish();
+          incoming.destroy();
+        }
+      });
+      incoming.on("end", finish);
+      incoming.on("error", error => {
+        if (!settled) {
+          settled = true;
+          reject(error);
+        }
+      });
+    });
+    req.setTimeout(ms, () => req.destroy(new Error("Request timed out.")));
+    req.on("error", error => {
+      if (!settled) {
+        settled = true;
+        reject(error);
+      }
+    });
+    req.end();
+  });
 }
 
 async function readCapped(res, cap = 512 * 1024) {
@@ -76,12 +168,8 @@ export async function fetchSafe(url, ms = 8000, method = "GET") {
         (u.protocol === "http:" && u.port && u.port !== "80")) {
       throw new Error("Custom ports are not supported. Scan the public website on its standard HTTP or HTTPS port.");
     }
-    await assertPublicHost(u.hostname);
-    const res = await fetch(u, {
-      method, redirect: "manual",
-      signal: AbortSignal.timeout(ms),
-      headers: { "user-agent": "VIGILA-Passive-Scanner/1.0 (+free site check)", accept: "text/html,*/*" },
-    });
+    const records = await resolvePublicHost(u.hostname);
+    const res = await requestPinned(u, method, records[0], ms);
     if ([301,302,303,307,308].includes(res.status) && res.headers.get("location")) {
       if (hop === 3) throw new Error("Too many redirects.");
       current = new URL(res.headers.get("location"), u).href;
@@ -127,10 +215,14 @@ export function parseCookie(cookie) {
 }
 export function stripHtml(html){return String(html).replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ")
   .replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&").replace(/\s+/g," ").trim();}
-function tlsProbe(hostname){
+async function tlsProbe(hostname){
+  let records;
+  try { records = await resolvePublicHost(hostname); }
+  catch (error) { return { reachable: false, error: error.message }; }
   return new Promise(resolve=>{
     let done=false; const finish=v=>{if(!done){done=true;resolve(v);}};
-    const req=https.get({hostname,port:443,path:"/",servername:hostname,timeout:6000,
+    const req=https.get({hostname,port:443,path:"/",servername:hostname,agent:false,
+      lookup:createPinnedLookup(records[0]),timeout:6000,
       headers:{"user-agent":"VIGILA-Passive-Scanner/2.0"}},res=>{
       const socket=res.socket; const cert=socket.getPeerCertificate?.(true)||{};
       const issuer=cert?.issuer?.O||cert?.issuer?.CN||null;
@@ -145,7 +237,7 @@ function tlsProbe(hostname){
         proxied,note:proxied?"Local egress proxy presented its own certificate; expiry not verified from this network.":null});
       res.resume(); res.on("end",()=>finish({reachable:true}));
     });
-    req.on("timeout",()=>{req.destroy(new Error("TLS timeout"));});
+    req.on("timeout",()=>req.destroy(new Error("TLS timeout")));
     req.on("error",e=>finish({reachable:false,error:e.message}));
   });
 }
