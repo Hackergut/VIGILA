@@ -1,0 +1,84 @@
+# VIGILA agent platform — implementation plan
+
+## Existing foundation
+
+The existing Next.js app already has a server-side 45-check passive scanner in
+`lib/scanner45.js` and SSRF-conscious request helpers in `lib/scanner.js`.
+The public `POST /api/scan` route intentionally returns a teaser only. Do not
+replace that contract or expose full findings to unauthenticated visitors.
+
+## Runtime
+
+- Existing Next.js/Vercel application remains the dashboard and API.
+- OpenAI Agents SDK coordinates specialist analysis.
+- Existing 45-check scanner remains the first-party passive scanner.
+- OWASP ZAP Baseline runs in a separate isolated container worker.
+- PostgreSQL stores tenant/domain verification, scan jobs, findings,
+  assessments, approvals and audit events.
+- Long-running scan execution must be queued/durable; do not hold a Vercel
+  request open while ZAP runs.
+
+## Domain authorization
+
+A domain is not authorized merely because it is named in a request. Before
+enabling a hostname:
+1. Create a pending domain record.
+2. Issue a random DNS TXT or HTTP well-known challenge.
+3. Verify the challenge from the server.
+4. Mark the domain verified and record the verification event.
+5. Add only the exact verified hostname to the scanner allowlist.
+6. Re-check public DNS/IP resolution immediately before each scan and each
+   redirect. Reject private, loopback, link-local, multicast and reserved IPs.
+
+The initial hostname `vigila-tols-verc.vercel.app` remains pending until
+control of the Vercel project/domain is confirmed.
+
+## Agent workflow
+
+1. Validate authenticated tenant membership and verified domain status.
+2. Create a scan job and audit event.
+3. Run the existing 45-check passive scanner.
+4. Run OWASP ZAP Baseline (passive spider + passive rules only).
+5. Normalize findings, redact evidence and deduplicate by fingerprint.
+6. Ask the security specialist to classify technical findings.
+7. Ask the GDPR specialist to classify observed privacy signals and missing
+   documentary evidence. It must not issue legal certification.
+8. Generate developer remediation and retest criteria.
+9. Persist results and expose a report to authorized tenant members.
+
+Active scans and production modifications are separate approval-gated
+capabilities and are not part of the first release.
+
+## ZAP worker
+
+Build `worker/zap-baseline` as a separate container using the official ZAP
+stable image. Deploy it privately, require a long random bearer token, allow
+only exact verified hostnames, enforce a scan timeout and return JSON only.
+Never expose the ZAP API or worker endpoint publicly without authentication.
+
+The ZAP baseline script performs spidering and passive scanning, not active
+attacks. See https://www.zaproxy.org/docs/docker/baseline-scan/.
+
+## Required environment
+
+- `VIGILA_AGENT_MODEL`: enabled OpenAI model ID for Agents SDK.
+- `VIGILA_ALLOWED_DOMAINS`: comma-separated exact verified hostnames.
+- `VIGILA_ZAP_WORKER_URL`: private HTTPS worker origin.
+- `VIGILA_ZAP_WORKER_TOKEN`: secret shared only by Vercel and worker.
+- `DATABASE_URL`: private PostgreSQL connection string.
+- `VIGILA_INTERNAL_API_TOKEN`: temporary admin/service API protection
+  until dashboard authentication and tenant RBAC are wired.
+
+Never commit environment values or scanner reports containing personal data.
+
+## First acceptance tests
+
+- Unverified hostname is rejected before any network request.
+- Verified allowlisted hostname runs the 45-check scanner.
+- Private/reserved DNS answers are rejected.
+- ZAP worker rejects missing/incorrect bearer token.
+- ZAP worker rejects unallowlisted domains and non-baseline profiles.
+- ZAP worker returns normalized JSON and never returns raw process logs.
+- Scanner and agent failures are stored as failed jobs, not successful scans.
+- GDPR output distinguishes observations from legal conclusions.
+- No public endpoint can retrieve another tenant's findings.
