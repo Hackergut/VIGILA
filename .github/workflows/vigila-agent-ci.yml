@@ -36,6 +36,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm --prefix scanner test
+      - run: npm run test:security
       - run: npm run build
         env:
           VIGILA_AGENT_MODEL: gpt-6
