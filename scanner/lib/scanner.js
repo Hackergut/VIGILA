@@ -41,7 +41,7 @@ function isPublicHostname(host) {
 }
 
 export async function resolvePublicHost(hostname, lookup = dns.lookup) {
-  const host = String(hostname || "").trim().toLowerCase().replace(/\\.$/, "");
+  const host = String(hostname || "").trim().toLowerCase().replace(/\.$/, "");
   if (!isPublicHostname(host)) {
     throw new Error("Only public websites can be scanned. Enter a valid public domain name, not an IP address or local host.");
   }
