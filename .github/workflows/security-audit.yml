@@ -97,7 +97,7 @@ jobs:
       - name: Run Semgrep security rules
         run: semgrep scan --config p/security-audit --config p/secrets --json --json-output=semgrep-results.json .
       - name: Run Trivy filesystem scan
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -111,13 +111,6 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy-results.sarif
-      - name: Run OSV-Scanner
-        uses: google/osv-scanner-action/osv-scanner-action@v2.2.2
-        with:
-          scan-args: |-
-            --recursive
-            ./
-          results-file-name: osv-results.sarif
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@v0
         with:
@@ -133,7 +126,19 @@ jobs:
           path: |
             semgrep-results.json
             trivy-results.sarif
-            osv-results.sarif
             vigila-sbom.cdx.json
           if-no-files-found: warn
           retention-days: 14
+
+  osv-scanner:
+    name: OSV-Scanner dependency audit
+    permissions:
+      contents: read
+      security-events: write
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.7.1
+    with:
+      scan-args: |-
+        --recursive
+        ./
+      upload-sarif: true
+      fail-on-vuln: false
