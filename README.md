@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/vigila-logo.png" alt="VIGILA" width="120" />
+<img src="https://vigila-tols-verc.vercel.app/vigila-logo.png" alt="VIGILA" width="120" />
 
 # VIGILA
 
@@ -9,6 +9,8 @@
 Free passive scan → specialist call → every flaw intercepted, fixed, re-scanned.
 
 [Live site](https://vigila-tols-verc.vercel.app) ·
+[Free scan](https://vigila-tols-verc.vercel.app/free-scan) ·
+[Docs](https://vigila-tols-verc.vercel.app/docs) ·
 [Services](https://vigila-tols-verc.vercel.app/services) ·
 [Blog](https://vigila-tols-verc.vercel.app/blog) ·
 [Contact](https://vigila-tols-verc.vercel.app/contact)
@@ -18,6 +20,10 @@ Free passive scan → specialist call → every flaw intercepted, fixed, re-scan
 ---
 
 ## What is VIGILA?
+
+**VIGILA is an open-core cybersecurity and GDPR website scanner** — passive security headers, TLS, cookies, consent and tracker checks for websites, with a free scan, an MIT open-core scanner CLI, and a done-for-you fix service. Built by [Hackergut](https://github.com/Hackergut) · [Portfolio](https://hackgut-portfolio.vercel.app).
+
+Keywords: cybersecurity, GDPR scanner, website security scanner, security headers, cookie consent, privacy compliance, EU AI Act, Cyber Resilience Act.
 
 VIGILA is an English, high-ticket, done-for-you cybersecurity and GDPR
 service for companies that cannot afford a fine or a breach. GDPR fines
@@ -201,8 +207,7 @@ The GitHub snapshot connector accepts UTF-8 text only, so binary assets
 fonts, `public/editorial/*.webp`, `app/icon.png`) live in the Vercel
 deploy and locally, not yet in this repo. Upload them manually on GitHub
 (or push with authorized SSH git) to complete the repo; until then the
-logo image at the top of this README will not render on GitHub. The live
-site is unaffected.
+README logo is served from the live site. The live site is unaffected.
 
 ---
 
