@@ -14,7 +14,7 @@ on:
       - "package-lock.json"
       - ".github/workflows/vigila-agent-ci.yml"
   push:
-    branches: [feat/vigila-agent-platform]
+    branches: [feat/vigila-agent-platform, chore/opensource-readiness]
 
 jobs:
   worker-tests:
