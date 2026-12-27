@@ -4,6 +4,7 @@ import path from "node:path";
 import { scanSite, assertPublicHost, fetchSafe } from "../lib/scanner.js";
 import { renderHtmlReport } from "../lib/report.js";
 import { runSandbox } from "../sandbox/scenarios.js";
+import { makeCliReport, shouldFail } from "../lib/cli-output.js";
 // Single CLI text rendering of the official two-wing mark, traced from the
 // alpha channel of assets/vigila-logo.png (exact supplied logo). Do not redraw.
 const MARK=["▐▖                                ▗▌", "▐█▙▖                            ▗▟█▌", "▐███▄                          ▄███▌", "▐█████▖                      ▗█████▌", "▐██████▌                    ▐██████▌", "▐██████▌                    ▐██████▌", "▐██████▌                    ▐██████▌", "▐██████▌                    ▐██████▌", "▐███████▙▖                ▗▟███████▌", "▐█████████▙▖            ▗▟█████████▌", "▝▀██████████▙▖        ▗▟██████████▀", "   ▀▜█████████▌      ▐█████████▛▀", "     ▝▜███████▌      ▐███████▀▘", "        ▀█████▌      ▐█████▀", "          ▝▜██▌      ▐██▛▘", "            ▝▀▘      ▝▛▘"];
@@ -16,7 +17,7 @@ function help(){console.log(logo()+`vigila@shield\nVIGILA CLI ${VERSION} — GDP
 Passive and safe: no exploitation, brute force, login attempts or form submission.
 
 Usage:
-  vigila scan <domain> [--full] [--json] [--html report.html] [--out directory] [--fail-under 70]
+  vigila scan <domain> [--full|--teaser] [--json] [--html report.html] [--out directory]\n           [--fail-under 70] [--fail-on critical|high|medium|low]
   vigila headers <domain> [--json]
   vigila dns <domain> [--json]
   vigila sandbox [scenario]
@@ -42,15 +43,14 @@ try{
   if(!arg)throw new Error("Usage: vigila scan <domain>");
   console.error(`VIGILA scanning ${arg} (passive, 44 checks) …`);
   const r=await scanSite(arg); const outDir=opt("out"); let htmlPath=opt("html"); let jsonPath=opt("json-file");
+  const report=makeCliReport(r,{full,generatedAt:r.scannedAt||new Date().toISOString()});
   if(outDir){await mkdir(outDir,{recursive:true});const safe=r.domain.replace(/[^a-z0-9.-]/gi,"_");
    htmlPath||=path.join(outDir,`vigila-${safe}.html`); jsonPath||=path.join(outDir,`vigila-${safe}.json`);}
   if(htmlPath){await mkdir(path.dirname(path.resolve(htmlPath)),{recursive:true});
    await writeFile(htmlPath,await renderHtmlReport(r),"utf8");console.error(`HTML report: ${htmlPath}`);}
   if(jsonPath){await mkdir(path.dirname(path.resolve(jsonPath)),{recursive:true});
-   await writeFile(jsonPath,JSON.stringify(r,null,2)+"\n","utf8");console.error(`JSON report: ${jsonPath}`);}
-  if(json){const out=full?r:{domain:r.domain,score:r.score,grade:r.grade,problems:r.problems,checkCount:r.checkCount,
-   severity:Object.fromEntries(["critical","high","medium","low"].map(k=>[k,r.findings.filter(f=>f.severity===k).length])),
-   locked:Math.max(0,r.problems-2)};console.log(JSON.stringify(out,null,2));}
+   await writeFile(jsonPath,JSON.stringify(makeCliReport(r,{full:true,generatedAt:r.scannedAt||new Date().toISOString()}),null,2)+"\\n","utf8");console.error(`JSON report: ${jsonPath}`);}
+  if(json){console.log(JSON.stringify(report,null,2));}
   else{console.log(`\nVIGILA GDPR scan — ${r.domain}`);
    console.log(`Score: ${r.score}/100  Grade: ${r.grade}  Failed: ${r.problems}/${r.checkCount}`);
    for(const [cat,v] of Object.entries(r.categoryScores))console.log(`  ${cat.padEnd(20)} ${String(v.percent).padStart(3)}%  (${v.failed} failed)`);
@@ -60,7 +60,7 @@ try{
    console.log(`\nTLS: ${r.inventory.tls.protocol||"unavailable"} · expires in ${r.inventory.tls.daysRemaining??"?"} days`);
    console.log(`Trackers: ${r.inventory.trackers.join(", ")||"none"} · CMP: ${r.inventory.consentPlatforms.join(", ")||"none detected"}`);
    console.log(`Forms: ${r.inventory.forms.length} · Cookies: ${r.inventory.cookies.length} · External hosts: ${r.inventory.externalHosts.length}`);}
-  const failUnder=Number(opt("fail-under")||0); if(failUnder&&r.score<failUnder)process.exitCode=2;
+  const failUnder=opt("fail-under")===null?0:Number(opt("fail-under"));\n  if(!Number.isFinite(failUnder)||failUnder<0||failUnder>100)throw new Error("--fail-under must be a number from 0 to 100.");\n  const failOn=opt("fail-on"); if(failOn&&!["critical","high","medium","low"].includes(failOn))throw new Error("--fail-on must be critical, high, medium or low.");\n  if(shouldFail(report,{failUnder,failOn}))process.exitCode=2;
  }
  else if(cmd==="headers"){
   if(!arg)throw new Error("Usage: vigila headers <domain>");
