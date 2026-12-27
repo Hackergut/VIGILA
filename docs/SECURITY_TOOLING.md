@@ -2,7 +2,7 @@
 
 This document separates tools that can run in public CI from optional vendor platforms. All scanning must remain within assets and repositories the operator owns or is explicitly authorised to assess.
 
-## Automated checks planned for this repository
+## Automated checks configured for this repository
 
 | Tool | Coverage | Role |
 |---|---|---|
@@ -13,7 +13,7 @@ This document separates tools that can run in public CI from optional vendor pla
 | VIGILA tests | Scanner and ZAP worker regression tests | Validate VIGILA-specific behaviour |
 | OWASP ZAP Baseline | Passive web application baseline checks | Additional authorised HTTP surface checks; not an active penetration test |
 
-The GitHub security workflow is an additional signal, not a certification. Review each alert and retain evidence of triage. Actions are currently referenced by major-version tags; pin third-party Actions to verified full commit SHAs before treating the workflow as a hardened supply-chain pipeline.
+The GitHub security workflow now configures CodeQL, Gitleaks, OpenSSF Scorecard, Semgrep CE, Trivy, OSV-Scanner and CycloneDX SBOM generation. Configuration is not evidence of a successful scan: review the latest workflow run and artifacts before marking a control complete. The workflow is an additional signal, not a certification. Review each alert and retain evidence of triage. Actions are currently referenced by major-version tags; pin third-party Actions to verified full commit SHAs before treating the workflow as a hardened supply-chain pipeline.
 
 ## Optional independent tools
 
@@ -22,7 +22,7 @@ The GitHub security workflow is an additional signal, not a certification. Revie
 - **OSV-Scanner** — dependency vulnerability checks against OSV data.
 - **Syft** — generate SBOMs for release artefacts; pair with a vulnerability scanner.
 - **OWASP ZAP** — keep baseline passive by default. Any active profile must be separately scoped, approved and isolated.
-- **Orca Security** — optional commercial AppSec/CNAPP assessment. Orca documents SAST, SCA, secret detection, IaC and container scanning, plus cloud-context risk prioritisation. Its VS Code AppSec extension advertises local scanning but requires an Orca API token. Treat Orca as an independent vendor assessment, not as a substitute for reproducible OSS CI. Before connecting a repository or cloud account, review the plan, data handling, permissions, retention and applicable privacy terms.
+- **Orca Security** — optional commercial AppSec/CNAPP assessment. No Orca connector or account access has been confirmed for this VIGILA audit, so no Orca assessment has been executed. Orca documents SAST, SCA, secret detection, IaC and container scanning, plus cloud-context risk prioritisation. Its VS Code AppSec extension advertises local scanning but requires an Orca API token. Treat Orca as an independent vendor assessment, not as a substitute for reproducible OSS CI. Before connecting a repository or cloud account, review the plan, data handling, permissions, retention and applicable privacy terms.
 
 ## Suggested audit sequence
 
