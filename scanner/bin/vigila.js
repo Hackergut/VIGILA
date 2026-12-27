@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { scanSite, assertPublicHost } from "../lib/scanner.js";
+import { scanSite, assertPublicHost, fetchSafe } from "../lib/scanner.js";
 import { renderHtmlReport } from "../lib/report.js";
 import { runSandbox } from "../sandbox/scenarios.js";
 // Single CLI text rendering of the official two-wing mark, traced from the
@@ -27,7 +27,13 @@ mixed content, scripts/external hosts, security.txt, robots/sitemap, CORS and DN
 SPF/DMARC/DKIM/MX/CAA/CNAME/MTA-STS/TLS-RPT.
 Only scan sites you own or are authorised to test.`);}
 async function doh(name,type){try{const r=await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`,{headers:{accept:"application/dns-json"},signal:AbortSignal.timeout(5000)});const j=await r.json();return (j.Answer||[]).map(a=>String(a.data).replace(/^"|"$/g,""));}catch{return[];}}
-const hostOf=v=>String(v).replace(/^https?:\/\//i,"").split("/")[0].split(":")[0];
+const hostOf=v=>{
+ const raw=String(v||"").trim();
+ if(!raw)throw new Error("Enter a public domain name.");
+ let u; try{u=new URL(/^https?:\/\//i.test(raw)?raw:"https://"+raw);}catch{throw new Error("Enter a valid website address.");}
+ if(!["http:","https:"].includes(u.protocol)||u.username||u.password)throw new Error("Only public HTTP/HTTPS URLs without credentials are supported.");
+ if((u.protocol==="https:"&&u.port&&u.port!=="443")||(u.protocol==="http:"&&u.port&&u.port!=="80"))throw new Error("Custom ports are not supported.");
+ return u.hostname;};
 try{
  if(!cmd||cmd==="--help"||cmd==="-h")help();
  else if(cmd==="--version"||cmd==="-v")console.log(VERSION);
@@ -59,11 +65,12 @@ try{
  else if(cmd==="headers"){
   if(!arg)throw new Error("Usage: vigila headers <domain>");
   const host=hostOf(arg);await assertPublicHost(host);
-  const res=await fetch("https://"+host,{redirect:"follow",signal:AbortSignal.timeout(8000),headers:{"user-agent":"VIGILA-Passive-Scanner/2.0"}});
+  const {res,finalUrl}=await fetchSafe("https://"+host+"/",8000);
   const keys=["strict-transport-security","content-security-policy","x-frame-options","x-content-type-options","referrer-policy","permissions-policy","cross-origin-opener-policy","cross-origin-resource-policy","cache-control"];
-  const out=Object.fromEntries(keys.map(k=>[k,res.headers.get(k)||null]));
+  const out={domain:host,finalUrl,status:res.status,headers:Object.fromEntries(keys.map(k=>[k,res.headers.get(k)||null]))};
+  try{await res.body?.cancel();}catch{}
   if(json)console.log(JSON.stringify(out,null,2));
-  else for(const [k,v] of Object.entries(out))console.log(`${v?"[OK]  ":"[MISS]"} ${k}${v?": "+v.slice(0,160):""}`);
+  else{console.log(`HTTP ${out.status} · ${out.finalUrl}`);for(const [k,v] of Object.entries(out.headers))console.log(`${v?"[OK]  ":"[MISS]"} ${k}${v?": "+v.slice(0,160):""}`);}
  }
  else if(cmd==="dns"){
   if(!arg)throw new Error("Usage: vigila dns <domain>");
