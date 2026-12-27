@@ -58,7 +58,7 @@ This is the release gate for the first public VIGILA Community release. Items ar
 - The CLI README referenced a logo asset that is not present in the scanner package tree. Documentation and npm package contents are being corrected.
 
 
-- Existing agent-platform CI run for commit 7a35fc5243fcf5bd7394c33b28edbecfa2b62a4b failed in both jobs. The archived job logs were unavailable during this review, so the cause is not yet established.
+- Latest GitHub Actions runs for the readiness PR failed before any step executed: jobs report runner_id 0, no runner name and empty step lists. This affects both the application CI and the new security-audit workflow; it is a runner provisioning/infrastructure failure signal, not a test result. Re-run once GitHub assigns runners.
 - Root README now distinguishes the managed Agent from the Community CLI.
 - The root MIT license covers the repository, not just the scanner. The project must not market the current repository as scanner-only open core.
 - Dependency, asset provenance and Git-history secret audits have not yet been completed.
