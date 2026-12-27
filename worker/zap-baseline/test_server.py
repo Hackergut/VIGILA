@@ -1,6 +1,7 @@
+import io
 import os
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import server
 
@@ -21,6 +22,20 @@ class DomainScopeTests(unittest.TestCase):
     def test_zap_execution_requires_explicit_allowlisted_egress_policy(self):
         with patch.dict(os.environ, {"VIGILA_ZAP_EGRESS_POLICY": "allowlisted-hosts-only"}):
             self.assertTrue(server.egress_policy_ready())
+
+    def test_scan_endpoint_returns_503_before_subprocess_without_egress_policy(self):
+        handler = object.__new__(server.Handler)
+        handler.path = "/scan"
+        handler.headers = {"authorization": "Bearer worker-secret", "content-length": "39"}
+        handler.rfile = io.BytesIO(b'{"profile":"baseline","domain":"example.com"}')
+        handler.respond = Mock(return_value="response")
+        with patch.object(server, "TOKEN", "worker-secret"), patch.dict(os.environ, {}, clear=True):
+            result = handler.do_POST()
+        self.assertEqual(result, "response")
+        handler.respond.assert_called_once_with(
+            503,
+            {"error": "scan_worker_disabled_until_egress_isolation_is_configured"},
+        )
 
     def test_rejects_domain_not_in_allowlist(self):
         with self.assertRaises(PermissionError):
