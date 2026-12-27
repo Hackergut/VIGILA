@@ -14,6 +14,14 @@ class DomainScopeTests(unittest.TestCase):
     def tearDown(self):
         self.patcher.stop()
 
+    def test_zap_execution_is_disabled_without_egress_isolation(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertFalse(server.egress_policy_ready())
+
+    def test_zap_execution_requires_explicit_allowlisted_egress_policy(self):
+        with patch.dict(os.environ, {"VIGILA_ZAP_EGRESS_POLICY": "allowlisted-hosts-only"}):
+            self.assertTrue(server.egress_policy_ready())
+
     def test_rejects_domain_not_in_allowlist(self):
         with self.assertRaises(PermissionError):
             server.validate_domain("not-allowed.example")
