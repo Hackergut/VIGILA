@@ -87,12 +87,11 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         return
 
-if not TOKEN:
-    raise SystemExit("VIGILA_ZAP_WORKER_TOKEN is required")
-if not ALLOWED:
-    raise SystemExit("VIGILA_ALLOWED_DOMAINS must contain verified hostnames")
-
 def main():
+    if not TOKEN:
+        raise SystemExit("VIGILA_ZAP_WORKER_TOKEN is required")
+    if not ALLOWED:
+        raise SystemExit("VIGILA_ALLOWED_DOMAINS must contain verified hostnames")
     ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), Handler).serve_forever()
 
 if __name__ == "__main__":
