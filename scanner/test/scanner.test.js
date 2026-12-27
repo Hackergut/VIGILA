@@ -14,6 +14,7 @@ test("private IP guard", () => {
   assert.equal(isPrivateIp("2001:db8::1"), true);
   assert.equal(isPrivateIp("2001:0::1"), true);
   assert.equal(isPrivateIp("2002:c0a8:0101::1"), true);
+  assert.equal(isPrivateIp("3fff::1"), true);
   assert.equal(isPrivateIp("fc00::1"), true);
   assert.equal(isPrivateIp("2606:4700:4700::1111"), false);
 });
