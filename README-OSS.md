@@ -32,7 +32,7 @@ node bin/vigila.js scan example.com --html report.html
 
 The CLI performs passive checks against a public website/domain. It does not exploit vulnerabilities, attempt logins, submit forms, brute-force credentials, or perform authenticated testing.
 
-The scanner rejects localhost, IP literals and private/internal destinations, validates DNS results, and revalidates redirects. These safeguards reduce risk but do not replace authorization or a properly defined test scope.
+The scanner rejects localhost, IP literals and private/internal destinations, resolves all DNS answers, rejects mixed/private destinations, pins the validated address to each outbound HTTP/TLS connection, and revalidates every redirect hop. The separate ZAP worker is disabled by default until deployment-level egress isolation is configured. These safeguards reduce risk but do not replace authorization or a properly defined test scope.
 
 **Only scan domains you own or have explicit written permission to test.** Do not use this tool to test third-party systems without authorization.
 
