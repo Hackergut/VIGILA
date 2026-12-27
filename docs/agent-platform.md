@@ -38,13 +38,19 @@ control of the Vercel project/domain is confirmed.
 1. Validate authenticated tenant membership and verified domain status.
 2. Create a scan job and audit event.
 3. Run the existing 45-check passive scanner.
-4. Run OWASP ZAP Baseline (passive spider + passive rules only).
-5. Normalize findings, redact evidence and deduplicate by fingerprint.
-6. Ask the security specialist to classify technical findings.
-7. Ask the GDPR specialist to classify observed privacy signals and missing
+4. Normalize the 45-check evidence, redact sensitive values and deduplicate
+   findings by stable scanner ID + hostname.
+5. Ask the security specialist to classify technical findings and confidence.
+6. Ask the GDPR specialist to classify observed privacy signals and missing
    documentary evidence. It must not issue legal certification.
-8. Generate developer remediation and retest criteria.
-9. Persist results and expose a report to authorized tenant members.
+7. Generate developer remediation and retest criteria.
+8. Persist results and expose a report to authorized tenant members.
+9. Dispatch OWASP ZAP Baseline only as a separate durable job after queue,
+   cancellation, worker isolation and tenant-scoped authorization exist.
+
+The synchronous Vercel agent route intentionally runs only the existing
+first-party passive scanner. The ZAP worker is not called from that request:
+its runtime can exceed the Vercel route budget and must be queued separately.
 
 Active scans and production modifications are separate approval-gated
 capabilities and are not part of the first release.
@@ -82,3 +88,22 @@ Never commit environment values or scanner reports containing personal data.
 - Scanner and agent failures are stored as failed jobs, not successful scans.
 - GDPR output distinguishes observations from legal conclusions.
 - No public endpoint can retrieve another tenant's findings.
+
+
+## CLI scanner hardening
+
+The standalone scanner/ CLI remains a separate 44-check product from the
+website's server-side 45-check scanner. The CLI now rejects custom ports,
+embedded URL credentials, malformed/local hostnames and non-global address
+ranges (including documentation and benchmarking ranges). Redirects are
+validated hop-by-hop through the same safe fetch helper. The headers
+subcommand must use that helper; it must never use automatic redirect
+following. Run its regression suite with npm --prefix scanner test.
+
+## Agent output contract
+
+The scanner specialist returns the observed 45 findings, severity counts,
+score, grade, target URL and coverage metadata. It must not infer counts from
+the UI teaser response. Specialist analysis must preserve scanner IDs and
+evidence provenance; unsupported claims are marked unknown, not filled in
+by model inference.
