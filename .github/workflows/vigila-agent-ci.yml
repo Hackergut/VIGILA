@@ -42,7 +42,7 @@ jobs:
       - name: Dependency vulnerability snapshot
         run: npm audit --json > npm-audit.json || true
       - name: Dependency licence inventory
-        run: npx --yes license-checker --production --json --out dependency-licenses.json
+        run: npx --yes license-checker --json --out dependency-licenses.json
       - run: npm --prefix scanner test
       - run: npm run test:security
       - run: npm run build
