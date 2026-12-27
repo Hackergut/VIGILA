@@ -1,8 +1,6 @@
-# VIGILA CLI — GDPR Scanner Specialist
+# VIGILA CLI — Passive Website Security & Privacy Scanner
 
 Zero dependencies. Node.js 18+. Passive and safe: no exploitation, brute force, login attempts, form submission or intrusive probing. Scan only sites you own or are authorised to test.
-
-![VIGILA](assets/vigila-logo.png)
 
 ## What it really checks — 44 scored checks
 
@@ -20,7 +18,7 @@ Score is weighted to 100 with category scores, evidence, remediation and GDPR/eP
 ## Install / run
 
 ```bash
-cd vigila-cli
+cd VIGILA/scanner
 npm link          # optional: exposes `vigila`
 node bin/vigila.js --help
 ```
@@ -39,7 +37,7 @@ vigila sandbox
 vigila sandbox tracker
 ```
 
-`--out` writes both JSON and HTML. The HTML report is self-contained and embeds the exact official VIGILA logo from `assets/vigila-logo.png`.
+`--out` writes both JSON and HTML. The HTML report is self-contained; the logo is optional and is omitted when no logo asset is bundled.
 
 ## Safety model
 
