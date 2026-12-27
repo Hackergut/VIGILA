@@ -8,6 +8,12 @@ test("private IP guard", () => {
   assert.equal(isPrivateIp("192.168.1.1"), true);
   assert.equal(isPrivateIp("8.8.8.8"), false);
   assert.equal(isPrivateIp("::1"), true);
+  assert.equal(isPrivateIp("192.0.2.10"), true);
+  assert.equal(isPrivateIp("198.51.100.8"), true);
+  assert.equal(isPrivateIp("198.18.0.1"), true);
+  assert.equal(isPrivateIp("2001:db8::1"), true);
+  assert.equal(isPrivateIp("fc00::1"), true);
+  assert.equal(isPrivateIp("2606:4700:4700::1111"), false);
 });
 test("cookie parser never returns value", () => {
   const c = parseCookie("session=SECRET; Secure; HttpOnly; SameSite=Lax; Max-Age=86400; Path=/");

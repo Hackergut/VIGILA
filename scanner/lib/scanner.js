@@ -6,20 +6,43 @@ import https from "node:https";
 
 export function isPrivateIp(ip) {
   if (net.isIPv4(ip)) {
-    const p = ip.split(".").map(Number);
-    return p[0]===10||p[0]===127||p[0]===0||(p[0]===172&&p[1]>=16&&p[1]<=31)||
-      (p[0]===192&&p[1]===168)||(p[0]===169&&p[1]===254)||
-      (p[0]===100&&p[1]>=64&&p[1]<=127)||p[0]>=224;
+    const [a,b,c,d] = ip.split(".").map(Number);
+    return a===0 || a===10 || a===127 || a>=224 ||
+      (a===100 && b>=64 && b<=127) ||
+      (a===169 && b===254) ||
+      (a===172 && b>=16 && b<=31) ||
+      (a===192 && (b===0 || b===168)) ||
+      (a===192 && b===0 && c===2) ||
+      (a===192 && b===88 && c===99) ||
+      (a===198 && (b===18 || b===19 || b===51 && c===100)) ||
+      (a===203 && b===0 && c===113) ||
+      (a===255 && b===255 && c===255 && d===255);
   }
-  const s = ip.toLowerCase();
-  return s==="::1"||s==="::"||s.startsWith("fe80")||s.startsWith("fc")||s.startsWith("fd")||
-    s.startsWith("::ffff:127")||s.startsWith("::ffff:10")||s.startsWith("::ffff:192.168")||s.startsWith("::ffff:169.254");
+  if (!net.isIPv6(ip)) return true;
+  // Only globally-routed IPv6 unicast (2000::/3) is accepted. This
+  // rejects loopback, link-local, ULA, multicast, mapped and reserved ranges.
+  const first = Number.parseInt(ip.split(":")[0] || "0", 16);
+  if (first < 0x2000 || first > 0x3fff) return true;
+  const normalized = ip.toLowerCase();
+  if (normalized.startsWith("2001:db8:")) return true; // documentation range
+  return false;
+}
+
+function isPublicHostname(host) {
+  if (!host || host.length > 253 || net.isIP(host)) return false;
+  if (host === "localhost" || host.endsWith(".localhost") ||
+      [".local", ".internal", ".lan", ".home", ".test", ".invalid"].some(s => host.endsWith(s))) return false;
+  const labels = host.split(".");
+  if (labels.length < 2 || labels.some(label =>
+    label.length < 1 || label.length > 63 ||
+    !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(label))) return false;
+  return /^[a-z]{2,63}$/.test(labels.at(-1));
 }
 
 export async function assertPublicHost(hostname) {
-  const h = String(hostname||"").toLowerCase().replace(/\.$/,"");
-  if (!h || h==="localhost" || h.endsWith(".local") || h.endsWith(".internal") || h.endsWith(".lan") || net.isIP(h)) {
-    throw new Error("Only public websites can be scanned. Enter a public domain name, not an IP address or local host.");
+  const h = String(hostname||"").trim().toLowerCase().replace(/\.$/,"");
+  if (!isPublicHostname(h)) {
+    throw new Error("Only public websites can be scanned. Enter a valid public domain name, not an IP address or local host.");
   }
   let records;
   try { records = await dns.lookup(h, { all: true }); }
@@ -43,12 +66,16 @@ async function readCapped(res, cap = 512 * 1024) {
   return Buffer.concat(chunks.map(c => Buffer.from(c))).toString("utf8");
 }
 
-async function fetchSafe(url, ms = 8000, method = "GET") {
+export async function fetchSafe(url, ms = 8000, method = "GET") {
   let current = url;
   for (let hop = 0; hop <= 3; hop++) {
     const u = new URL(current);
     if (!["http:","https:"].includes(u.protocol)) throw new Error("Only http and https sites can be scanned.");
     if (u.username || u.password) throw new Error("URLs with embedded credentials cannot be scanned.");
+    if ((u.protocol === "https:" && u.port && u.port !== "443") ||
+        (u.protocol === "http:" && u.port && u.port !== "80")) {
+      throw new Error("Custom ports are not supported. Scan the public website on its standard HTTP or HTTPS port.");
+    }
     await assertPublicHost(u.hostname);
     const res = await fetch(u, {
       method, redirect: "manual",
@@ -147,6 +174,11 @@ export async function scanSite(input) {
   if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw;
   let start;
   try { start = new URL(raw); } catch { throw new Error("That does not look like a valid website address."); }
+  if (start.username || start.password) throw new Error("URLs with embedded credentials cannot be scanned.");
+  if ((start.protocol === "https:" && start.port && start.port !== "443") ||
+      (start.protocol === "http:" && start.port && start.port !== "80")) {
+    throw new Error("Custom ports are not supported. Scan the public website on its standard HTTP or HTTPS port.");
+  }
   await assertPublicHost(start.hostname);
   const key = start.hostname.toLowerCase();
   const hit = cache.get(key);
