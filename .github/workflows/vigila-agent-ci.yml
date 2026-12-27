@@ -8,7 +8,9 @@ on:
       - "worker/zap-baseline/**"
       - "db/migrations/**"
       - "app/api/agent/**"
+      - "scanner/**"
       - "package.json"
+      - "package-lock.json"
       - ".github/workflows/vigila-agent-ci.yml"
   push:
     branches: [feat/vigila-agent-platform]
@@ -31,7 +33,8 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      - run: npm install
+      - run: npm ci
+      - run: npm --prefix scanner test
       - run: npm run build
         env:
           VIGILA_AGENT_MODEL: gpt-6
