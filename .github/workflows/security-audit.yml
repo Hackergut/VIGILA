@@ -118,6 +118,13 @@ jobs:
             --recursive
             ./
           results-file-name: osv-results.sarif
+      - name: Generate CycloneDX SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: vigila-sbom.cdx.json
+          upload-artifact: false
       - name: Upload OSS scanner reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -127,5 +134,6 @@ jobs:
             semgrep-results.json
             trivy-results.sarif
             osv-results.sarif
+            vigila-sbom.cdx.json
           if-no-files-found: warn
           retention-days: 14
