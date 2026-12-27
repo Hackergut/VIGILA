@@ -19,6 +19,8 @@ Free passive scan → specialist call → every flaw intercepted, fixed, re-scan
 
 ## What is VIGILA?
 
+VIGILA is developing an open-source community scanner alongside a separate managed cybersecurity service. The Community CLI is available in this repository; the managed service and its operational workflows are described separately below.
+
 VIGILA is an English, high-ticket, done-for-you cybersecurity and GDPR
 service for companies that cannot afford a fine or a breach. GDPR fines
 already apply today; December 2027 adds the EU AI Act and Cyber Resilience
@@ -36,10 +38,9 @@ The model is deliberately short:
 
 ## The VIGILA Agent
 
-The CLI is not downloadable. There is no public zip and no download button.
+The repository also contains the **VIGILA Community CLI**, a separate passive scanner that can be installed and run locally. See [README-OSS.md](README-OSS.md) for its scope and quickstart. The CLI is not the same product as the managed VIGILA Agent.
 
-What you install is the **VIGILA Agent**, on your authorized domain, after
-ownership verification:
+The **VIGILA Agent** is the managed workflow for authorized domains, with specialist provisioning and approval:
 
 ```bash
 vigila install yoursite.com
@@ -51,12 +52,7 @@ vigila install yoursite.com
 | Domain vulnerability finding | TLS, security headers, cookies, forms, exposed secrets, third-party scripts, DNS/email anti-spoofing (SPF, DMARC, DKIM, CAA) |
 | Flaw interception | Every flaw found lands in one prioritized fix queue — nothing is reported and forgotten |
 
-```text
-NO PUBLIC DOWNLOAD · AUTHORIZATION VERIFIED FIRST
-```
-
-Enrollment returns a reference and a `queued` state for specialist
-provisioning. The Agent is installed with you, not dropped on you.
+Managed Agent enrollment returns a reference and a `queued` state for specialist provisioning. The Community CLI remains a self-service, passive-only tool. Both require users to scan only systems they own or are explicitly authorized to test.
 
 ---
 
