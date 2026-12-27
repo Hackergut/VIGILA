@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { scanSite } from "@/lib/scanner";
+import { rateLimit } from "@/lib/ratelimit";
 export const runtime = "nodejs"; export const maxDuration = 30;
 
 const CATEGORY = {
@@ -12,6 +13,7 @@ const CATEGORY = {
   securitytxt:"Disclosure & hygiene", robots:"Disclosure & hygiene", sitemap:"Disclosure & hygiene",
   spf:"Email & DNS", dmarc:"Email & DNS", mx:"Email & DNS", cname:"Email & DNS",
 };
+
 const SEVERITIES = ["critical","high","medium","low"];
 
 // Teaser response: real score/counts + up to 2 example titles only.
@@ -40,7 +42,29 @@ function teaser(r) {
   };
 }
 
+function clientIp(req) {
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) return xff.split(",")[0].trim();
+  return req.headers.get("x-real-ip") || "unknown";
+}
+
 export async function POST(req) {
-  try { const { url } = await req.json(); return NextResponse.json(teaser(await scanSite(url))); }
-  catch (e) { return NextResponse.json({ error: e.message || "Scan failed." }, { status: 400 }); }
+  const ip = clientIp(req);
+  const rl = rateLimit("scan:" + ip, { limit: 8, windowMs: 60_000 });
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "Too many scans. Please wait a minute before trying again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfter || 60) } }
+    );
+  }
+  try {
+    const body = await req.json().catch(() => ({}));
+    const url = typeof body?.url === "string" ? body.url : "";
+    if (!url || url.length > 300) {
+      return NextResponse.json({ error: "Enter your website address." }, { status: 400 });
+    }
+    return NextResponse.json(teaser(await scanSite(url)));
+  } catch (e) {
+    return NextResponse.json({ error: e.message || "Scan failed." }, { status: 400 });
+  }
 }

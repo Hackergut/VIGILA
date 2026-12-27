@@ -1,8 +1,8 @@
+import { SITE_URL as SITE } from "@/lib/site";
 import "./globals.css";
 import "performative-ui/styles.css";
 import Decryptor from "../components/Decryptor";
 import { FAQS } from "../components/data";
-const SITE = "https://vigila-tols-verc.vercel.app";
 export const metadata = {
   metadataBase: new URL(SITE),
   title: { default: "VIGILA — Free Website Security Scan, Senior Fixes", template: "%s | VIGILA" },

@@ -1,8 +1,27 @@
 import { NextResponse } from "next/server";
 import { addLead, storageConfigured } from "@/lib/leads";
+import { rateLimit } from "@/lib/ratelimit";
 export const runtime = "nodejs";
-export async function GET() { return NextResponse.json({ storageConfigured: storageConfigured() }); }
+
+function clientIp(req) {
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) return xff.split(",")[0].trim();
+  return req.headers.get("x-real-ip") || "unknown";
+}
+
+export async function GET() {
+  return NextResponse.json({ storageConfigured: storageConfigured() });
+}
+
 export async function POST(req) {
+  const ip = clientIp(req);
+  const rl = rateLimit("lead:" + ip, { limit: 12, windowMs: 60_000 });
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "Too many requests. Please wait a minute before trying again." },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfter || 60) } }
+    );
+  }
   try {
     const b = await req.json();
     const clean = (v, n = 500) => String(v || "").trim().slice(0, n);

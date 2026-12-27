@@ -45,9 +45,7 @@ The model is deliberately short:
 The open-core scanner in `scanner/` is MIT and downloadable (see below). The commercial **VIGILA Agent** is installed, on your authorized domain, after
 ownership verification:
 
-```bash
-vigila install yoursite.com
-```
+Onboarding is handled by the VIGILA team after ownership verification of your domain. The open-core CLI in `scanner/` has no install command; it only scans (`scan`, `headers`, `dns`, `sandbox`).
 
 | Capability | What it does |
 |---|---|
@@ -152,7 +150,9 @@ Environment (names only — values live in Vercel, never in this repo):
 
 ```bash
 # .env.example
-BLOB_READ_WRITE_TOKEN=
+BLOB_READ_WRITE_TOKEN=      # Vercel Blob, private lead storage
+NEXT_PUBLIC_SITE_URL=       # canonical URL for SEO/OG/JSON-LD, e.g. https://yourdomain.com
+VIGILA_LOCAL_STATE=         # optional local dev: path to a JSON-lines lead log
 ```
 
 Leads are stored in private Vercel Blob. Without the token the site still
