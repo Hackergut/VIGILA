@@ -44,7 +44,7 @@ try{
   if(!arg)throw new Error("Usage: vigila scan <domain>");
   console.error(`VIGILA scanning ${arg} (passive, 44 checks) …`);
   const r=await scanSite(arg); const outDir=opt("out"); let htmlPath=opt("html"); let jsonPath=opt("json-file");
-  const report=makeCliReport(r,{full,generatedAt:r.scannedAt||new Date().toISOString()});
+  const report=makeCliReport(r,{full,generatedAt:r.scannedAt||new Date().toISOString()});\n  const fullReport=makeCliReport(r,{full:true,generatedAt:r.scannedAt||new Date().toISOString()});
   if(outDir){await mkdir(outDir,{recursive:true});const safe=r.domain.replace(/[^a-z0-9.-]/gi,"_");
    htmlPath||=path.join(outDir,`vigila-${safe}.html`); jsonPath||=path.join(outDir,`vigila-${safe}.json`);}
   if(htmlPath){await mkdir(path.dirname(path.resolve(htmlPath)),{recursive:true});
@@ -64,7 +64,7 @@ try{
   const failUnder=opt("fail-under")===null?0:Number(opt("fail-under"));
   if(!Number.isFinite(failUnder)||failUnder<0||failUnder>100)throw new Error("--fail-under must be a number from 0 to 100.");
   const failOn=opt("fail-on"); if(failOn&&!["critical","high","medium","low"].includes(failOn))throw new Error("--fail-on must be critical, high, medium or low.");
-  if(shouldFail(report,{failUnder,failOn}))process.exitCode=2;
+  if(shouldFail(fullReport,{failUnder,failOn}))process.exitCode=2;
  }
  else if(cmd==="headers"){
   if(!arg)throw new Error("Usage: vigila headers <domain>");
