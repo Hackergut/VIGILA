@@ -92,4 +92,8 @@ if not TOKEN:
 if not ALLOWED:
     raise SystemExit("VIGILA_ALLOWED_DOMAINS must contain verified hostnames")
 
-ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), Handler).serve_forever()
+def main():
+    ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), Handler).serve_forever()
+
+if __name__ == "__main__":
+    main()
