@@ -24,7 +24,7 @@ export function isPrivateIp(ip) {
   const parts = ip.toLowerCase().split(":");
   const first = Number.parseInt(parts[0] || "0", 16);
   if (first < 0x2000 || first > 0x3fff) return true;
-  if (parts[0] === "2001" && Number.parseInt(parts[1] || "0", 16) <= 0x01ff) return true;
+  if (parts[0] === "2001" && (parts[1] === "db8" || Number.parseInt(parts[1] || "0", 16) <= 0x01ff)) return true;
   if (parts[0] === "2002") return true; // 6to4 embeds an IPv4 destination
   return false;
 }
@@ -106,11 +106,13 @@ async function requestPinned(url, method, record, ms, maxBytes = 512 * 1024) {
           if (raw === undefined || name.toLowerCase() === "set-cookie") continue;
           for (const value of Array.isArray(raw) ? raw : [raw]) headers.append(name, String(value));
         }
-        for (const cookie of incoming.headers["set-cookie"] || []) headers.append("set-cookie", cookie);
-        resolve(new Response(Buffer.concat(chunks), {
-          status: incoming.statusCode || 502,
-          headers,
-        }));
+        const rawCookies = incoming.headers["set-cookie"];
+        for (const cookie of Array.isArray(rawCookies) ? rawCookies : rawCookies ? [rawCookies] : []) {
+          headers.append("set-cookie", cookie);
+        }
+        const status = incoming.statusCode || 502;
+        const body = [204, 205, 304].includes(status) ? null : Buffer.concat(chunks);
+        resolve(new Response(body, { status, headers }));
       };
       incoming.on("data", chunk => {
         if (settled) return;
