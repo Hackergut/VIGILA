@@ -59,7 +59,10 @@ This is the release gate for the first public VIGILA Community release. Items ar
 - **Asset provenance blocker:** raster images and third-party logo components are inventoried in `docs/ASSET_PROVENANCE.md`; source and redistribution rights still need evidence or replacement.
 
 
-- Latest GitHub Actions runs for the readiness PR failed before any step executed: jobs report runner_id 0, no runner name and empty step lists. This affects both the application CI and the new security-audit workflow; it is a runner provisioning/infrastructure failure signal, not a test result. Re-run once GitHub assigns runners.
+- Latest GitHub Actions runs for the readiness PR still fail before any step executes: raw job records show `runner_id: 0`, no runner name and empty step lists across app CI, CodeQL, Gitleaks, Scorecard and the Semgrep/Trivy/OSV job. This is a GitHub runner provisioning/infrastructure failure signal, not a test result. No code tests or security scans have completed.
+- CI now bootstraps a candidate lockfile with `npm install --package-lock-only`, then runs `npm ci`; the candidate lockfile and dependency reports are uploaded as artifacts. This is a temporary validation path only: the generated lockfile still needs maintainer review and a commit to the branch.
+- Semgrep CE, Trivy, OSV-Scanner and CycloneDX SBOM generation are configured in CI but not yet executed successfully.
+- No Orca account/connector was confirmed; no independent Orca audit has been run.
 - Root README now distinguishes the managed Agent from the Community CLI.
 - The root MIT license covers the repository, not just the scanner. The project must not market the current repository as scanner-only open core.
 - Dependency licence inventory is provisional until the lockfile is regenerated; the tracked raster assets still require provenance evidence. Full Git-history secret scan is not yet confirmed.
