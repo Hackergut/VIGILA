@@ -111,6 +111,23 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy-results.sarif
+      - name: Build ZAP worker container
+        run: docker build --pull -t vigila-zap-worker:${{ github.sha }} worker/zap-baseline
+      - name: Scan ZAP worker container
+        uses: aquasecurity/trivy-action@0.36.0
+        with:
+          scan-type: image
+          image-ref: vigila-zap-worker:${{ github.sha }}
+          scanners: vuln,misconfig,secret
+          format: sarif
+          output: trivy-worker-results.sarif
+          exit-code: "0"
+          severity: CRITICAL,HIGH
+      - name: Upload ZAP worker SARIF
+        if: always() && hashFiles('trivy-worker-results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trivy-worker-results.sarif
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@v0
         with:
@@ -126,6 +143,7 @@ jobs:
           path: |
             semgrep-results.json
             trivy-results.sarif
+            trivy-worker-results.sarif
             vigila-sbom.cdx.json
           if-no-files-found: warn
           retention-days: 14
