@@ -1,5 +1,6 @@
 import { LEGAL } from "@/lib/legal";
-export const metadata = { title: LEGAL.terms.title + " — VIGILA" };
+import { pageMeta } from "../../lib/metadata";
+export const metadata = pageMeta({ title: "Terms of Service", description: "VIGILA terms: free passive scan, senior done-for-you fixes, authorised use, no guaranteed outcome.", path: "/terms" });
 export default function Page() {
   const d = LEGAL.terms;
   return (<main className="legal"><p className="eyebrow">VIGILA / LEGAL</p><h1 style={{fontSize:40}}>{d.title}</h1>

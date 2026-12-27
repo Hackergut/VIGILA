@@ -1,5 +1,6 @@
 import { Shell, Cards } from "../../components/Shell";
-export const metadata = { title: "Services", description: "VIGILA services: free scan, Audit & Fix, Shield, Guard and Sentinel monitoring. Prices excl. VAT." };
+import { pageMeta } from "../../lib/metadata";
+export const metadata = pageMeta({ title: "Services", description: "VIGILA services: free scan, Audit & Fix, Shield, Guard and Sentinel monitoring. Prices excl. VAT.", path: "/services" });
 export default function Page() {
   return <Shell eyebrow="SERVICES" title="Scan. Fix. Watch." lead="One free scan, then done-for-you cover from €490/month excl. VAT.">
     <section><div className="wrap"><h2>Cover</h2>

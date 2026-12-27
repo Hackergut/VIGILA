@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { addLead, storageConfigured } from "@/lib/leads";
+import { addLead, storageConfigured, updateLead } from "@/lib/leads";
+import { cleanAttribution, firePushHousePostback } from "@/lib/funnel";
 export const runtime = "nodejs";
 export async function GET() { return NextResponse.json({ storageConfigured: storageConfigured() }); }
 export async function POST(req) {
@@ -27,13 +28,24 @@ export async function POST(req) {
       if (!emailOk) return NextResponse.json({ error: "Please add a valid email." }, { status: 400 });
       if (!b.consent) return NextResponse.json({ error: "Consent is required so we can contact you." }, { status: 400 });
     }
+    // Space home clone sends its original source (form/chat/
+    // exit-intent/pricing/threat-brief); keep it verbatim alongside
+    // the mapped funnel type instead of overwriting it.
+    const spaceSource = ["form","chat","exit-intent","pricing","threat-brief"].includes(b.source) ? b.source : null;
     const row = await addLead({
-      type, source: type, name: name || (type === "callback" ? "Callback request" : "Popup request"),
+      type, source: spaceSource || type, name: name || (type === "callback" ? "Callback request" : "Popup request"),
       email, phone, site: clean(b.site, 300), plan: clean(b.plan, 120),
       topic: clean(b.topic, 160), time: clean(b.time, 120), message: clean(b.message, 2000),
       consent: Boolean(b.consent), marketing: Boolean(b.marketing),
+      attribution: cleanAttribution(b.attribution),
+      scan: b.scan && typeof b.scan === "object" ? { domain: clean(b.scan.domain,200), score: Number.isFinite(b.scan.score)?b.scan.score:null, grade: clean(b.scan.grade,10), problems: Number.isFinite(b.scan.problems)?b.scan.problems:null } : null,
     });
-    return NextResponse.json({ ok: true, ref: row.id });
+    let postback = { status: "skipped", reason: "deduped" };
+    if (!row.deduped) {
+      postback = await firePushHousePostback(row.attribution, "lead");
+      await updateLead(row.id, { postback }).catch(() => null);
+    }
+    return NextResponse.json({ ok: true, ref: row.id, deduped: Boolean(row.deduped), postback: postback.status });
   } catch (e) {
     return NextResponse.json({ error: e.message || "Could not save." }, { status: e.code === "STORAGE_NOT_CONNECTED" ? 503 : 400 });
   }

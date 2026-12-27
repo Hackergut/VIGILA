@@ -1,0 +1,9 @@
+"use client";import{useEffect,useState}from"react";
+export function getAttribution(){try{return JSON.parse(sessionStorage.getItem("vigila-attribution")||"{}");}catch{return{};}}
+export function captureAttribution(){try{const q=new URLSearchParams(location.search);const keys=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","click_id","site_id","camp_id","price","country","device","browser","format"];const a=getAttribution();let changed=false;for(const k of keys){if(q.get(k)){a[k]=q.get(k);changed=true;}}if(changed)sessionStorage.setItem("vigila-attribution",JSON.stringify(a));return a;}catch{return{};}}
+export function track(type,extra={}){try{if(localStorage.getItem("vigila-cookie")!=="all")return;fetch("/api/event",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type,eventId:Math.random().toString(36).slice(2)+Date.now(),path:location.pathname,attribution:getAttribution(),...extra}),keepalive:true}).catch(()=>{});}catch{}}
+export default function CheckoutButtons({plan,scan}){const[ready,setReady]=useState(false);const[busy,setBusy]=useState(false);const[err,setErr]=useState("");
+useEffect(()=>{captureAttribution();fetch("/api/checkout").then(r=>r.json()).then(d=>setReady(Boolean(d.ready&&d.plans?.[plan]?.configured))).catch(()=>{});},[plan]);
+if(!ready)return null;
+async function go(){setBusy(true);setErr("");try{const r=await fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({plan,domain:scan?.domain||"",score:scan?.score,attribution:getAttribution()})});const d=await r.json();if(!r.ok||!d.checkoutUrl)throw new Error(d.error||"Checkout unavailable.");location.href=d.checkoutUrl;}catch(e){setErr(e.message);setBusy(false);}}
+return <><button className="btn" onClick={go} disabled={busy}>{busy?"Opening checkout…":"Pay securely with Dodo"}</button>{err&&<p className="err" role="alert">{err}</p>}</>;}

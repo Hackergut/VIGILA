@@ -1,5 +1,6 @@
 import { LEGAL } from "@/lib/legal";
-export const metadata = { title: LEGAL.cookies.title + " — VIGILA" };
+import { pageMeta } from "../../lib/metadata";
+export const metadata = pageMeta({ title: "Cookie Policy", description: "VIGILA cookie policy: technical storage only by default, no advertising trackers before consent.", path: "/cookies" });
 export default function Page() {
   const d = LEGAL.cookies;
   return (<main className="legal"><p className="eyebrow">VIGILA / LEGAL</p><h1 style={{fontSize:40}}>{d.title}</h1>

@@ -2,7 +2,7 @@
 > Done-for-you website cybersecurity. Free passive scan, senior fixes, monitoring.
 
 ## What it is
-- Free passive scan of your own website: 33 checks, real score /100, problem counts by severity and category.
+- Free passive scan of your own website: 45 checks, real score /100, problem counts by severity and category.
 - Full findings unlocked on a free specialist callback.
 - Seniors fix: security headers (CSP/HSTS), cookies, trackers before consent, exposed keys, legal pages, forms.
 - Monitoring with specialist callbacks on drift.

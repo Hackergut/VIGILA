@@ -1,5 +1,6 @@
 import { Shell, Cards } from "../../components/Shell";
-export const metadata = { title: "Contact", description: "Contact VIGILA: free callback, scan review, vulnerability disclosure." };
+import { pageMeta } from "../../lib/metadata";
+export const metadata = pageMeta({ title: "Contact", description: "Contact VIGILA: free callback, scan review, vulnerability disclosure.", path: "/contact" });
 export default function Page() {
   return <Shell eyebrow="CONTACT" title="Talk to a specialist." lead="Start with the free scan, then a free callback — we call you at our expense.">
     <section><div className="wrap"><h2>Routes</h2>

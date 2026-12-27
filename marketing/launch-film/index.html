@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIGILA — Launch Film 15s · 1080×1350 · 60fps</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Noto Sans","Helvetica Neue",Arial,sans-serif}
+  #fit{position:absolute;inset:0;display:grid;place-items:center}
+  #stage{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;background:#030305;color:#f2f2f2;transform-origin:center center}
+  .grid{position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:72px 72px}
+  .glow{position:absolute;width:980px;height:980px;border-radius:50%;filter:blur(30px);background:radial-gradient(circle,rgba(255,107,0,.34),rgba(255,107,0,0) 62%)}
+  #glowA{right:-360px;top:-260px}#glowB{left:-420px;bottom:-340px;opacity:.55}
+  .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 46%,rgba(0,0,0,.72) 100%)}
+  .ascii{position:absolute;top:0;font-family:"DejaVu Sans Mono",monospace;font-size:19px;line-height:30px;color:rgba(255,140,50,.20);white-space:pre;letter-spacing:2px}
+  .dot{position:absolute;border-radius:50%;background:#ffb37a}
+  .scene{position:absolute;inset:0;padding:64px;opacity:0;visibility:hidden}
+  .kicker{font-family:"DejaVu Sans Mono",monospace;font-size:30px;font-weight:700;letter-spacing:6px;color:#ff6b00}
+  h1{font-family:"Noto Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:.94;letter-spacing:.5px;text-transform:uppercase}
+  .orange{color:#ff6b00}
+  .rule{height:8px;background:#ff6b00;border-radius:4px}
+  .browser{position:relative;border-radius:34px;background:#101013;border:2px solid rgba(255,255,255,.22);box-shadow:0 60px 120px rgba(0,0,0,.75),0 0 90px rgba(255,107,0,.20);overflow:hidden;will-change:transform}
+  .chrome{height:58px;display:flex;align-items:center;gap:12px;padding:0 24px;background:#141417}
+  .chrome i{width:19px;height:19px;border-radius:50%;display:block}
+  .url{margin-left:16px;flex:1;background:rgba(255,255,255,.09);border-radius:15px;padding:7px 20px;font-family:"DejaVu Sans Mono",monospace;font-size:23px;color:#bdbdbd}
+  .shot{display:block;width:100%;filter:brightness(1.14)}
+  .sheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.13),transparent 42%);pointer-events:none}
+  .beam{position:absolute;top:58px;bottom:0;width:5px;background:#ffe1c2;box-shadow:-34px 0 44px 12px rgba(255,107,0,.55),0 0 22px rgba(255,160,70,.9);opacity:0}
+  .hud{position:absolute;background:rgba(13,13,16,.94);border:2px solid rgba(255,107,0,.85);border-radius:22px;padding:20px 28px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  .hud b{font-family:"DejaVu Sans Mono",monospace;font-size:30px;letter-spacing:2px}
+  .hud span{display:block;font-size:27px;color:#a8a8a8;margin-top:3px}
+  .hud i{display:inline-block;width:17px;height:17px;border-radius:50%;margin-right:14px}
+  #cursor{position:absolute;left:0;top:0;width:58px;height:58px;z-index:60;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+  .ripple{position:absolute;border:5px solid #ff6b00;border-radius:50%;opacity:0;z-index:59;pointer-events:none}
+  #s1{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #s1 .logo{width:330px}
+  #s1 .word{font-size:168px;margin-top:26px;letter-spacing:20px;text-indent:20px}
+  #s1 .hook{font-size:104px;margin-top:54px}
+  #s1 .rule{width:330px;margin:44px auto 34px}
+  #s2 h1{font-size:104px;margin:20px 0 40px}
+  #s2 .sub{font-size:42px;color:#c9c9c9;margin-top:-18px;margin-bottom:42px}
+  .persp{perspective:1500px}
+  .countRow{display:flex;align-items:flex-end;gap:34px;margin-top:48px}
+  #checks{font-family:"Noto Sans Condensed","Arial Narrow",sans-serif;font-size:250px;font-weight:800;line-height:.82;color:#ff6b00;min-width:330px}
+  .countLab{font-size:58px;font-weight:800;line-height:1.04;text-transform:uppercase;padding-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:44px}
+  .chip{font-family:"DejaVu Sans Mono",monospace;font-size:29px;font-weight:700;letter-spacing:2px;border:2px solid #ff6b00;border-radius:999px;padding:16px 30px;background:rgba(18,13,9,.92)}
+  .chip i{display:inline-block;width:15px;height:15px;border-radius:50%;background:#2ddc82;margin-right:14px}
+  .term{margin-top:42px;background:rgba(7,8,10,.96);border:2px solid rgba(255,255,255,.16);border-radius:24px;padding:30px 36px;font-family:"DejaVu Sans Mono",monospace;font-size:31px;line-height:1.52}
+  .term .ok{color:#2ddc82}.term .cmd{color:#ff6b00}
+  #s4 h1{font-size:96px;margin:18px 0 30px}
+  .scoreWrap{display:flex;align-items:center;gap:48px}
+  .ring{position:relative;width:470px;height:470px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #score{font-family:"Noto Sans Condensed","Arial Narrow",sans-serif;font-size:238px;font-weight:800;line-height:.85}
+  .grade{font-family:"DejaVu Sans Mono",monospace;font-size:27px;font-weight:700;color:#ff6b00;letter-spacing:2px;margin-top:14px}
+  .find{display:flex;flex-direction:column;gap:24px;flex:1}
+  .findCard{background:rgba(12,12,15,.96);border:2px solid rgba(255,107,0,.8);border-radius:24px;padding:28px 34px;display:flex;align-items:center;gap:30px}
+  .findCard b{font-family:"Noto Sans Condensed","Arial Narrow",sans-serif;font-size:86px;line-height:1;color:#ff6b00}
+  .findCard:first-child b{color:#ff3e3e}
+  .findCard span{font-family:"DejaVu Sans Mono",monospace;font-size:30px;font-weight:700;letter-spacing:2px;line-height:1.25}
+  #s4 .shotWrap{margin-top:52px}
+  #s4 .shot{height:430px;object-fit:cover;object-position:50% 12%}
+  #s5 .shot{height:470px;object-fit:cover;object-position:50% 8%}
+  .slam{font-family:"Noto Sans Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-size:138px;line-height:1.02;margin-top:56px}
+  .slam .row{display:block}
+  #s6{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #s6 .logo{width:320px}
+  #s6 .word{font-size:160px;letter-spacing:18px;text-indent:18px;margin-top:24px}
+  #s6 .line{font-size:46px;color:#bdbdbd;margin-top:34px}
+  #cta{margin-top:58px;background:#ff6b00;color:#080808;font-size:44px;font-weight:800;border-radius:999px;padding:34px 78px;box-shadow:0 0 90px rgba(255,107,0,.45)}
+  #s6 .site{font-family:"DejaVu Sans Mono",monospace;font-size:34px;color:#a8a8a8;margin-top:46px;letter-spacing:2px}
+  #bar{position:absolute;left:0;bottom:0;height:7px;background:#ff6b00;width:0;z-index:70}
+  #tc{position:absolute;right:26px;bottom:24px;z-index:70;font-family:"DejaVu Sans Mono",monospace;font-size:22px;color:rgba(255,255,255,.5)}
+</style></head><body>
+<div id="fit"><div id="stage">
+  <div class="grid"></div><div class="glow" id="glowA"></div><div class="glow" id="glowB"></div>
+  <div id="asciiBox"></div><div id="dotBox"></div><div class="vig"></div>
+
+  <section class="scene" id="s1">
+    <img class="logo" id="logo1" src="assets/vigila-logo.png" alt="VIGILA">
+    <h1 class="word" id="word1">VIGILA</h1>
+    <h1 class="hook"><span class="kline">See every</span><br><span class="kline orange">flaw.</span></h1>
+    <div class="rule" id="rule1"></div>
+    <div class="kicker" id="kick1">CYBERSECURITY · AI-BUILT WEBSITES</div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="kicker">// FREE SCAN</div>
+    <h1>Before an<br><span class="orange">attacker</span> does.</h1>
+    <div class="sub">— or a regulator. Real site, real screen.</div>
+    <div class="persp"><div class="browser" id="card2">
+      <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i>
+        <div class="url">vigila-tols-verc.vercel.app</div></div>
+      <img class="shot" src="assets/vigila-clone-desktop-1440.png" alt="VIGILA homepage">
+      <div class="beam" id="beam2"></div><div class="sheen"></div>
+    </div></div>
+    <div class="hud" id="hud2a" style="left:36px;top:1010px"><b><i style="background:#2ddc82"></i>TLS</b><span>checked</span></div>
+    <div class="hud" id="hud2b" style="right:36px;top:560px"><b><i style="background:#ffb428"></i>HEADERS</b><span>6 findings</span></div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="kicker">// LIVE PASSIVE SCAN</div>
+    <div class="persp" style="margin-top:38px"><div class="browser" id="card3">
+      <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i>
+        <div class="url">vigila-tols-verc.vercel.app</div></div>
+      <img class="shot" style="height:520px;object-fit:cover;object-position:50% 6%" src="assets/vigila-clone-scan45-1440.png" alt="VIGILA scan result">
+      <div class="beam" id="beam3"></div><div class="sheen"></div>
+    </div></div>
+    <div class="countRow"><div id="checks">0</div><div class="countLab">passive<br>checks</div></div>
+    <div class="chips">
+      <div class="chip"><i></i>HEADERS</div><div class="chip"><i></i>ENCRYPTION</div>
+      <div class="chip"><i></i>EXPOSURE</div><div class="chip"><i></i>CONSENT</div>
+    </div>
+    <div class="term" id="term">
+      <div class="cmd">&gt; vigila scan yoursite.com</div>
+      <div class="tline">TLS ........ <span class="ok">checked</span></div>
+      <div class="tline">Headers .... <span class="ok">checked</span></div>
+      <div class="tline">Consent .... <span class="ok">checked</span></div>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="kicker">// REAL SCORE</div>
+    <h1>No guessing.<br><span class="orange">Measured.</span></h1>
+    <div class="scoreWrap">
+      <div class="ring">
+        <svg width="470" height="470" viewBox="0 0 470 470">
+          <circle cx="235" cy="235" r="205" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="34"/>
+          <circle id="ringArc" cx="235" cy="235" r="205" fill="none" stroke="#ff6b00" stroke-width="34" stroke-linecap="round" stroke-dasharray="1288" stroke-dashoffset="1288"/>
+        </svg>
+        <div class="num"><div id="score">0</div><div class="grade">/ 100 · GRADE C</div></div>
+      </div>
+      <div class="find">
+        <div class="findCard"><b>18</b><span>PROBLEMS<br>FOUND</span></div>
+        <div class="findCard"><b>16</b><span>LOCKED<br>FINDINGS</span></div>
+        <div class="findCard"><b>8</b><span>GDPR<br>SPECIALIST</span></div>
+      </div>
+    </div>
+    <div class="browser shotWrap" id="card4">
+      <img class="shot" src="assets/vigila-clone-scan45-1440.png" alt="VIGILA scan detail">
+      <div class="sheen"></div>
+    </div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="kicker">// GDPR FINES, PLAINLY</div>
+    <div class="persp" style="margin-top:36px"><div class="browser" id="card5">
+      <div class="chrome"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i>
+        <div class="url">vigila-tols-verc.vercel.app</div></div>
+      <img class="shot" src="assets/vigila-clone-landing-gdpr-1440.png" alt="VIGILA GDPR section">
+      <div class="sheen"></div>
+    </div></div>
+    <div class="slam">
+      <span class="row" id="slam1">Attacker.</span>
+      <span class="row" id="slam2">Regulator.</span>
+      <span class="row orange" id="slam3">Fixed.</span>
+    </div>
+  </section>
+
+  <section class="scene" id="s6">
+    <img class="logo" id="logo6" src="assets/vigila-logo.png" alt="VIGILA">
+    <h1 class="word" id="word6">VIGILA</h1>
+    <div class="line" id="line6">See every flaw. Fix it senior.</div>
+    <div id="cta">Check my site free</div>
+    <div class="site" id="site6">vigila-tols-verc.vercel.app</div>
+  </section>
+
+  <svg id="cursor" viewBox="0 0 58 58"><path d="M6 3 L44 40 L27 43 L37 56 L26 58 L16 45 L6 55 Z" fill="#fff" stroke="#0a0a0a" stroke-width="2.5" stroke-linejoin="round"/></svg>
+  <div class="ripple" id="rip1"></div><div class="ripple" id="rip2"></div>
+  <div id="bar"></div><div id="tc">0.00s</div>
+</div></div>
+
+<script src="assets/gsap.min.js"></script>
+<script>
+"use strict";
+/* VIGILA launch film — 15.0s · 1080x1350 · 60fps master.
+   Frame-exact: window.seek(seconds) renders that exact frame (paused timeline).
+   Capture: for f in 0..899 seek(f/60) then screenshot. */
+const DUR = 15, FPS = 60;
+const stage = document.getElementById('stage');
+function fit(){ const s = Math.min(innerWidth/1080, innerHeight/1350); stage.style.transform = 'scale(' + s + ')'; }
+addEventListener('resize', fit); fit();
+
+let seed = 42; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+const asciiBox = document.getElementById('asciiBox'), CH = "01<>/\\|#@$%&*+=:;VIGILA";
+for (let c = 0; c < 7; c++){
+  const el = document.createElement('div'); el.className = 'ascii';
+  el.style.left = (30 + c*155 + rnd()*60) + 'px';
+  let s = ''; for (let r = 0; r < 46; r++) s += CH[Math.floor(rnd()*CH.length)] + '\n';
+  el.textContent = s; asciiBox.appendChild(el);
+}
+const dotBox = document.getElementById('dotBox');
+for (let i = 0; i < 90; i++){
+  const d = document.createElement('div'); d.className = 'dot';
+  const z = rnd(), r = 2 + z*5;
+  d.style.cssText = 'left:'+(rnd()*1080)+'px;top:'+(rnd()*1350)+'px;width:'+r+'px;height:'+r+'px;opacity:'+(.18+z*.6);
+  if (z < .7) d.style.background = '#e8e8f0';
+  dotBox.appendChild(d);
+}
+
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const easeIO = x => { x = clamp01(x); return x*x*(3-2*x); };
+const checksEl = document.getElementById('checks'), scoreEl = document.getElementById('score'),
+      arc = document.getElementById('ringArc'), tc = document.getElementById('tc'), bar = document.getElementById('bar');
+function renderNumbers(t){
+  checksEl.textContent = Math.round(45 * easeIO((t - 5.7) / 2.2));
+  const sc = Math.round(66 * easeIO((t - 8.9) / 1.7));
+  scoreEl.textContent = sc;
+  arc.style.strokeDashoffset = 1288 * (1 - (sc/100) * .92);
+  tc.textContent = t.toFixed(2) + 's · f' + Math.round(t*FPS);
+  bar.style.width = (1080 * clamp01(t/DUR)) + 'px';
+}
+
+gsap.defaults({ease:'power3.out'});
+const tl = gsap.timeline({paused:true, onUpdate:() => renderNumbers(tl.time())});
+const show = (id, at) => tl.set(id, {autoAlpha:1}, at);
+const hide = (id, at) => tl.to(id, {autoAlpha:0, duration:.32, ease:'power2.in'}, at);
+
+tl.to('#glowA', {x:-150, y:110, duration:DUR, ease:'sine.inOut'}, 0);
+tl.to('#glowB', {x:170, y:-90, duration:DUR, ease:'sine.inOut'}, 0);
+tl.to('.ascii', {y:-180, duration:DUR, ease:'none', stagger:.4}, 0);
+
+/* 0.0-1.9 HOOK */
+show('#s1', 0);
+tl.fromTo('#logo1', {scale:1.55, autoAlpha:0, filter:'blur(14px)'}, {scale:1, autoAlpha:1, filter:'blur(0px)', duration:.62, ease:'back.out(1.7)'}, .08);
+tl.fromTo('#word1', {y:120, autoAlpha:0}, {y:0, autoAlpha:1, duration:.55, ease:'back.out(1.9)'}, .42);
+tl.fromTo('.kline', {y:110, autoAlpha:0}, {y:0, autoAlpha:1, duration:.5, stagger:.13, ease:'back.out(1.8)'}, .72);
+tl.fromTo('#rule1', {scaleX:0}, {scaleX:1, duration:.45}, 1.08);
+tl.fromTo('#kick1', {autoAlpha:0, y:24}, {autoAlpha:1, y:0, duration:.4}, 1.18);
+tl.to('#s1', {scale:1.06, autoAlpha:0, duration:.34, ease:'power2.in'}, 1.56);
+
+/* 1.9-5.0 REAL SCREEN + camera close + curved cursor + tap */
+show('#s2', 1.9);
+tl.fromTo('#s2 .kicker, #s2 h1, #s2 .sub', {y:70, autoAlpha:0}, {y:0, autoAlpha:1, duration:.55, stagger:.1}, 1.95);
+tl.fromTo('#card2', {y:190, rotationY:-13, rotationX:6, rotation:-2, autoAlpha:0, scale:.94},
+  {y:0, rotationY:-6, rotationX:3, rotation:-1, autoAlpha:1, scale:1, duration:.85}, 2.1);
+tl.to('#card2', {scale:1.17, x:-72, y:-58, rotationY:-2.5, rotationX:1, rotation:0, transformOrigin:'80% 60%', duration:1.9, ease:'sine.inOut'}, 3.0);
+tl.fromTo('#beam2', {left:'4%', opacity:0}, {opacity:1, duration:.2}, 3.15);
+tl.to('#beam2', {left:'94%', duration:1.5, ease:'sine.inOut'}, 3.2);
+tl.to('#beam2', {opacity:0, duration:.25}, 4.68);
+tl.fromTo('#hud2a,#hud2b', {scale:.6, autoAlpha:0}, {scale:1, autoAlpha:1, duration:.45, stagger:.22, ease:'back.out(2.2)'}, 3.35);
+tl.to('#hud2a', {y:-16, duration:1.1, ease:'sine.inOut', yoyo:true, repeat:1}, 3.8);
+tl.to('#hud2b', {y:14, duration:1.1, ease:'sine.inOut', yoyo:true, repeat:1}, 3.9);
+tl.set('#cursor', {x:170, y:1180, autoAlpha:0}, 3.55);
+tl.to('#cursor', {autoAlpha:1, duration:.25}, 3.6);
+tl.to('#cursor', {x:560, y:1245, rotation:-14, duration:.55, ease:'sine.inOut'}, 3.62);
+tl.to('#cursor', {x:838, y:972, rotation:0, duration:.62, ease:'power2.out'}, 4.17);
+tl.to('#cursor', {scale:.78, duration:.09, ease:'power2.in'}, 4.82);
+tl.to('#cursor', {scale:1, duration:.22, ease:'back.out(3)'}, 4.91);
+tl.set('#rip1', {left:824, top:958, width:28, height:28, opacity:.95}, 4.84);
+tl.to('#rip1', {scale:5.2, opacity:0, duration:.55, ease:'power2.out'}, 4.84);
+tl.to('#card2', {scale:1.205, duration:.14, ease:'power2.out'}, 4.84);
+hide('#s2', 4.72); tl.to('#cursor', {autoAlpha:0, duration:.2}, 4.8);
+
+/* 5.0-8.5 LIVE SCAN */
+show('#s3', 5.0);
+tl.fromTo('#s3 .kicker', {y:50, autoAlpha:0}, {y:0, autoAlpha:1, duration:.45}, 5.02);
+tl.fromTo('#card3', {y:170, rotationY:12, rotationX:5, rotation:1.6, autoAlpha:0},
+  {y:0, rotationY:5, rotationX:2.5, rotation:.7, autoAlpha:1, duration:.8}, 5.08);
+tl.to('#card3', {scale:1.1, x:44, y:-34, rotationY:2, rotation:0, transformOrigin:'30% 45%', duration:2.6, ease:'sine.inOut'}, 5.9);
+tl.fromTo('#beam3', {left:'3%', opacity:0}, {opacity:1, duration:.2}, 5.55);
+tl.to('#beam3', {left:'95%', duration:2.3, ease:'sine.inOut'}, 5.6);
+tl.to('#beam3', {opacity:0, duration:.3}, 7.9);
+tl.fromTo('.countRow', {y:80, autoAlpha:0}, {y:0, autoAlpha:1, duration:.55}, 5.55);
+tl.fromTo('#checks', {scale:.92}, {scale:1.06, duration:.28, ease:'back.out(3)'}, 7.92);
+tl.to('#checks', {scale:1, duration:.3}, 8.2);
+tl.fromTo('.chip', {scale:.5, autoAlpha:0, y:30}, {scale:1, autoAlpha:1, y:0, duration:.42, stagger:.2, ease:'back.out(2.4)'}, 6.0);
+tl.fromTo('#term', {y:70, autoAlpha:0}, {y:0, autoAlpha:1, duration:.5}, 6.35);
+tl.fromTo('.tline', {autoAlpha:0, x:-26}, {autoAlpha:1, x:0, duration:.35, stagger:.42}, 6.6);
+hide('#s3', 8.2);
+
+/* 8.5-11.3 SCORE */
+show('#s4', 8.5);
+tl.fromTo('#s4 .kicker, #s4 h1', {y:64, autoAlpha:0}, {y:0, autoAlpha:1, duration:.5, stagger:.1}, 8.52);
+tl.fromTo('.ring', {scale:.72, autoAlpha:0}, {scale:1, autoAlpha:1, duration:.65, ease:'back.out(1.8)'}, 8.75);
+tl.fromTo('#score', {scale:.9}, {scale:1.07, duration:.3, ease:'back.out(3)'}, 10.62);
+tl.to('#score', {scale:1, duration:.32}, 10.92);
+tl.fromTo('.findCard', {x:230, autoAlpha:0}, {x:0, autoAlpha:1, duration:.55, stagger:.3, ease:'back.out(1.7)'}, 9.15);
+tl.fromTo('#card4', {y:150, rotationX:7, autoAlpha:0}, {y:0, rotationX:2, autoAlpha:1, duration:.75}, 9.7);
+tl.to('#card4 .shot', {scale:1.22, y:-36, duration:1.5, ease:'sine.inOut'}, 9.85);
+hide('#s4', 11.02);
+
+/* 11.3-13.0 GDPR */
+show('#s5', 11.3);
+tl.fromTo('#s5 .kicker', {y:46, autoAlpha:0}, {y:0, autoAlpha:1, duration:.4}, 11.32);
+tl.fromTo('#card5', {y:150, rotationY:-11, rotationX:5, rotation:-1.6, autoAlpha:0},
+  {y:0, rotationY:-4.5, rotationX:2, rotation:-.6, autoAlpha:1, duration:.7}, 11.36);
+tl.to('#card5', {scale:1.09, x:-40, y:-26, rotationY:-1.5, rotation:0, transformOrigin:'70% 40%', duration:1.5, ease:'sine.inOut'}, 11.75);
+['#slam1','#slam2','#slam3'].forEach((id, i) => {
+  const at = 11.72 + i * .38;
+  tl.fromTo(id, {y:130, autoAlpha:0, scale:1.14}, {y:0, autoAlpha:1, scale:1, duration:.4, ease:'back.out(2.1)'}, at);
+});
+hide('#s5', 12.72);
+
+/* 13.0-15.0 LOGO REVEAL + CTA */
+show('#s6', 13.0);
+tl.fromTo('#logo6', {scale:1.6, autoAlpha:0, filter:'blur(16px)'}, {scale:1, autoAlpha:1, filter:'blur(0px)', duration:.7, ease:'back.out(1.7)'}, 13.05);
+tl.fromTo('#word6', {y:120, autoAlpha:0}, {y:0, autoAlpha:1, duration:.55, ease:'back.out(1.9)'}, 13.42);
+tl.fromTo('#line6', {autoAlpha:0, y:30}, {autoAlpha:1, y:0, duration:.45}, 13.78);
+tl.fromTo('#cta', {scale:.55, autoAlpha:0}, {scale:1, autoAlpha:1, duration:.5, ease:'back.out(2.1)'}, 13.95);
+tl.fromTo('#site6', {autoAlpha:0}, {autoAlpha:1, duration:.45}, 14.18);
+tl.set('#cursor', {x:880, y:1210, autoAlpha:0, scale:1}, 14.05);
+tl.to('#cursor', {autoAlpha:1, duration:.2}, 14.1);
+tl.to('#cursor', {x:700, y:1150, rotation:-10, duration:.34, ease:'sine.inOut'}, 14.12);
+tl.to('#cursor', {x:612, y:1018, rotation:0, duration:.36, ease:'power2.out'}, 14.46);
+tl.to('#cursor', {scale:.78, duration:.09, ease:'power2.in'}, 14.84);
+tl.to('#cta', {scale:.94, duration:.1, ease:'power2.in'}, 14.84);
+tl.to('#cta', {scale:1, duration:.24, ease:'back.out(3)'}, 14.94);
+tl.set('#rip2', {left:598, top:1004, width:28, height:28, opacity:.95}, 14.86);
+tl.to('#rip2', {scale:5.2, opacity:0, duration:.5, ease:'power2.out'}, 14.86);
+tl.to({}, {duration:.01}, DUR - .01);
+
+window.DURATION = DUR; window.FPS = FPS;
+window.seek = t => { tl.pause(); tl.seek(Math.max(0, Math.min(DUR, t)), false); renderNumbers(tl.time()); };
+window.play = () => tl.play(0);
+const q = new URLSearchParams(location.search);
+if (q.has('t')) window.seek(parseFloat(q.get('t')) || 0); else tl.play(0);
+renderNumbers(tl.time());
+</script></body></html>

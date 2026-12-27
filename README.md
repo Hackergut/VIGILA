@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://vigila-tols-verc.vercel.app/vigila-logo.png" alt="VIGILA" width="120" />
+<img src="public/vigila-logo.png" alt="VIGILA" width="120" />
 
 # VIGILA
 
@@ -9,8 +9,6 @@
 Free passive scan → specialist call → every flaw intercepted, fixed, re-scanned.
 
 [Live site](https://vigila-tols-verc.vercel.app) ·
-[Free scan](https://vigila-tols-verc.vercel.app/free-scan) ·
-[Docs](https://vigila-tols-verc.vercel.app/docs) ·
 [Services](https://vigila-tols-verc.vercel.app/services) ·
 [Blog](https://vigila-tols-verc.vercel.app/blog) ·
 [Contact](https://vigila-tols-verc.vercel.app/contact)
@@ -20,10 +18,6 @@ Free passive scan → specialist call → every flaw intercepted, fixed, re-scan
 ---
 
 ## What is VIGILA?
-
-**VIGILA is an open-core cybersecurity and GDPR website scanner** — passive security headers, TLS, cookies, consent and tracker checks for websites, with a free scan, an MIT open-core scanner CLI, and a done-for-you fix service. Built by [Hackergut](https://github.com/Hackergut) · [Portfolio](https://hackgut-portfolio.vercel.app).
-
-Keywords: cybersecurity, GDPR scanner, website security scanner, security headers, cookie consent, privacy compliance, EU AI Act, Cyber Resilience Act.
 
 VIGILA is an English, high-ticket, done-for-you cybersecurity and GDPR
 service for companies that cannot afford a fine or a breach. GDPR fines
@@ -42,7 +36,9 @@ The model is deliberately short:
 
 ## The VIGILA Agent
 
-The open-core scanner in `scanner/` is MIT and downloadable (see below). The commercial **VIGILA Agent** is installed, on your authorized domain, after
+The CLI is not downloadable. There is no public zip and no download button.
+
+What you install is the **VIGILA Agent**, on your authorized domain, after
 ownership verification:
 
 ```bash
@@ -56,7 +52,7 @@ vigila install yoursite.com
 | Flaw interception | Every flaw found lands in one prioritized fix queue — nothing is reported and forgotten |
 
 ```text
-OPEN-CORE SCANNER MIT · AGENT AUTHORIZATION VERIFIED FIRST
+NO PUBLIC DOWNLOAD · AUTHORIZATION VERIFIED FIRST
 ```
 
 Enrollment returns a reference and a `queued` state for specialist
@@ -207,7 +203,8 @@ The GitHub snapshot connector accepts UTF-8 text only, so binary assets
 fonts, `public/editorial/*.webp`, `app/icon.png`) live in the Vercel
 deploy and locally, not yet in this repo. Upload them manually on GitHub
 (or push with authorized SSH git) to complete the repo; until then the
-README logo is served from the live site. The live site is unaffected.
+logo image at the top of this README will not render on GitHub. The live
+site is unaffected.
 
 ---
 
@@ -221,14 +218,23 @@ README logo is served from the live site. The live site is unaffected.
 
 ---
 
-## Open-core scanner (MIT)
+## Latest improvements (27 Dec 2026)
 
-Passive GDPR + website security scanner: 44 weighted checks = 100 points, zero dependencies, Node >= 18.
+- **Space clone live:** production site is an exact clone of the Muse Space
+  (`cybersecurity-saas`) — same sections, copy, EN|DE, exact two-wing logo,
+  black `#000000` / panel `#0a0a0a` / orange `#ff6b00`, Docs only on `/docs`.
+- **Scanner: 45 passive checks** (`lib/scanner45.js`), including 8
+  GDPR-specialist checks. Verified live: `POST /api/scan` on example.com →
+  score 66/C, 18 findings, 16 locked, counts sum to 45.
+- **Blog brand covers:** every post cover uses the real brand/tool logo for
+  its subject (Bitcoin, Paribu, CertiK, CISA, ENISA, EU; Kali Linux dragon
+  in the Space blog), dark premium 1600×900, updated alt text and OG images.
+- **Launch film source:** `marketing/launch-film/` — GSAP composition with
+  frame-exact `seek(time)`, real screens, 1080×1350, 15s, 60fps render
+  script. Rendered MP4 and binary assets are not committed.
+- **SEO:** open-core cybersecurity & GDPR scanner intro, live/free-scan/docs
+  links, profile and portfolio links.
 
-```bash
-git clone https://github.com/Hackergut/VIGILA.git
-cd VIGILA/scanner
-node bin/vigila.js scan example.com
-```
-
-Passive only, scan only domains you own or are authorized to test. Not GDPR certification, not legal advice. Agent, monitoring and specialist fixes are commercial. See `CONTRIBUTING.md`, `SECURITY.md`, issues labelled `good first issue`.
+Live: https://vigila-tols-verc.vercel.app ·
+Free scan: https://vigila-tols-verc.vercel.app/free-scan ·
+Blog: https://vigila-tols-verc.vercel.app/blog

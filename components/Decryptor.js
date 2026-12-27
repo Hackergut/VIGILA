@@ -2,6 +2,7 @@
 import {useEffect} from "react";
 export default function Decryptor(){
  useEffect(()=>{
+  if(window.location.pathname==="/")return; // Space home has its own DecryptText
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const glyphs="!<>-_\\/[]{}=+*^?#01";
   const run=el=>{

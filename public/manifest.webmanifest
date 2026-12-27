@@ -1,0 +1,10 @@
+{
+  "name": "VIGILA — Free Website Security Scan",
+  "short_name": "VIGILA",
+  "description": "Free passive website security scan with GDPR-mapped findings and senior done-for-you fixes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [{ "src": "/vigila-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}

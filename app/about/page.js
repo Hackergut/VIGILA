@@ -1,5 +1,6 @@
 import { Shell, Cards } from "../../components/Shell";
-export const metadata = { title: "About", description: "VIGILA: done-for-you website cybersecurity and GDPR fixes, senior specialists, plain English." };
+import { pageMeta } from "../../lib/metadata";
+export const metadata = pageMeta({ title: "About", description: "VIGILA: done-for-you website cybersecurity and GDPR fixes, senior specialists, plain English.", path: "/about" });
 export default function Page() {
   return <Shell eyebrow="ABOUT VIGILA" title="Security, done for you." lead="We scan, explain in plain English, fix, and re-scan to prove it.">
     <section><div className="wrap"><h2>How we work</h2>

@@ -137,7 +137,7 @@ export function MalwareSection({ onCallback }) {
       <div style={{ marginTop: 56 }}>
         <h2>Open standards.</h2>
         <div className="grid g4" style={{ marginTop: 28 }}>
-          {[["33", "security checks"], ["5", "malware scenarios"], ["8,247", "simulated attempts"], ["2027", "2027 deadline"]]
+          {[["45", "security checks"], ["5", "malware scenarios"], ["8,247", "simulated attempts"], ["2027", "2027 deadline"]]
             .map(([v, l]) => <div className="card" key={l}><Odometer value={v} /><p style={{ marginTop: 8 }}>{l}</p></div>)}
         </div>
       </div>

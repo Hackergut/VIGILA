@@ -176,7 +176,7 @@ export default function DocsEditorial() {
           ["Cookies & trackers", "Secure/HttpOnly/SameSite, trackers before consent", "Art. 5"],
           ["Forms & secrets", "Form safety, exposed keys, source maps, SRI", "Art. 32"],
           ["Legal pages & consent", "Privacy/cookie/terms, reject-all, Art. 13 content", "Art. 13 + 7"],
-          ["DNS & email", "SPF, DMARC, DKIM, CAA, dangling CNAME", "Art. 32"],
+          ["DNS & email", "SPF, DMARC, MX, CAA, dangling CNAME", "Art. 32"],
         ]} />
 
         <DocH2 id="severity">Severity &amp; fix queue</DocH2>

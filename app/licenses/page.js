@@ -1,5 +1,6 @@
 import { LEGAL } from "@/lib/legal";
-export const metadata = { title: LEGAL.licenses.title + " — VIGILA" };
+import { pageMeta } from "../../lib/metadata";
+export const metadata = pageMeta({ title: "Licenses & Attributions", description: "VIGILA licenses: open standards, OpenMono typeface, open-source software and trademark attributions.", path: "/licenses" });
 export default function Page() {
   const d = LEGAL.licenses;
   return (<main className="legal"><p className="eyebrow">VIGILA / LEGAL</p><h1 style={{fontSize:40}}>{d.title}</h1>

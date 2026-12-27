@@ -8,7 +8,7 @@ export const AI_PROBLEMS = [
   ["Invented claims", "Invented certs, clients, numbers.", "Removed or evidenced.", "CONSUMER LAW"],
 ];
 export const STEPS = [
-  ["01", "Scan", "33 passive checks.", "Report kept."],
+  ["01", "Scan", "45 passive checks.", "Report kept."],
   ["02", "Findings", "Score free. Findings on call.", "Ranked report."],
   ["03", "Fix", "Approval, then fixes.", "Before/after proof."],
   ["04", "Monitoring", "Drift triggers callback.", "Monthly review."],
@@ -29,7 +29,7 @@ export const DEFENCE_LOG = [
 export const CODE_TABS = {
   Scan: ["$ vigila scan yoursite.com","> resolving host .............. OK","> https / tls encryption ...... OK","> headers: CSP, HSTS .......... MISSING","> trackers before consent ..... FOUND","> cookies: Secure, HttpOnly ... PARTIAL","> score: 52/100 · grade D · 8 problems","$ vigila report --format pdf","> report ready: vigila-report.pdf"],
   Headers: ["$ vigila headers yoursite.com","> content-security-policy ..... MISSING","> strict-transport-security ... MISSING","> x-frame-options ............. SAMEORIGIN","> referrer-policy ............. strict-origin","> permissions-policy .......... NOT SET","> grade: D · 3 headers to fix","> fix plan ready — applied by the senior team"],
-  DNS: ["$ vigila dns yoursite.com","> A / AAAA records ............ OK","> MX records .................. OK","> SPF ......................... FOUND","> DKIM ........................ MISSING","> DMARC ....................... p=none","> CAA ......................... NOT SET","> email spoofing risk: HIGH"],
+  DNS: ["$ vigila dns yoursite.com","> A / AAAA records ............ OK","> MX records .................. OK","> SPF ......................... FOUND","> DMARC ....................... p=none","> CAA ......................... NOT SET","> email spoofing risk: HIGH"],
   Sandbox: ["$ vigila sandbox --scenario ransomware","> isolated sandbox armed — no real malware","> fake files created .......... 120","[BLOCKED] mass rename refused","[BLOCKED] outbound connection refused","> verdict: contained in 1.8s","> your live site: untouched"],
 };
 export const TEAM = [

@@ -1,7 +1,16 @@
+/* Home = exact Space clone: space/theme.css (Tailwind v4) is the
+ * design system there. Legacy secondary-route styles below live in
+ * @layer legacy — above Tailwind preflight (base) so /blog, /pricing,
+ * /docs, /free-scan and legal pages render exactly as before, below
+ * utilities so Space utility classes always win on the home.
+ * performative-ui/styles.css is imported in app/layout.js. */
+@layer theme, base, legacy, components, utilities;
+@import "../space/theme.css";
 @font-face{font-family:OpenMono;src:url(/fonts/OpenMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:OpenMono;src:url(/fonts/OpenMono-Medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:OpenMono;src:url(/fonts/OpenMono-SemiBold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:OpenMono;src:url(/fonts/OpenMono-Bold.woff2) format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+@layer legacy {
 :root{--font-openmono:OpenMono,"OpenMono Fallback",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 :root{--bg:#000;--surface:#0a0a0a;--surface2:#111;--text:#ededed;--dim:#a1a1a1;--grey:#666;--border:rgba(255,255,255,.1);--accent:#ff6b00;--warn:#ff9e45;--ok:#ff9e45;--red:#ff6b00}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-openmono);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -794,3 +803,27 @@ main>section .tag{color:#ff9e45;border:1px solid rgba(255,107,0,.4);border-radiu
 /* nav sync: 12 real routes, one row, no overflow */
 nav.links{gap:16px}nav.links a{font-size:13.5px;white-space:nowrap}
 @media(max-width:1279px){nav.links{gap:12px}nav.links a{font-size:12.5px}}
+
+.lang-toggle{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.lang-toggle button{background:transparent;color:#a1a1a1;border:0;padding:8px 11px;font:600 12px/1 inherit;letter-spacing:.08em;cursor:pointer}
+.lang-toggle button.lang-on{background:#ff6b00;color:#000}
+@media(max-width:640px){.lang-toggle button{padding:7px 8px;font-size:11px}}
+
+}
+
+/* Space-home resets: legacy element/class rules that would otherwise
+ * leak into the cloned Space UI. :where() keeps specificity at zero
+ * inside the utilities layer, so any real Tailwind utility on the
+ * element (mt-4, gap-10, border-t, bg-…) still wins. */
+@layer utilities {
+  :where(.vigila-space-home section) { padding: 0; border-bottom: 0; position: static; background: transparent; }
+  :where(.vigila-space-home footer) { min-height: 0; padding: 0; color: inherit; font-size: inherit; background: transparent; border-top: 0; overflow: visible; }
+  :where(.vigila-space-home h1, .vigila-space-home h2, .vigila-space-home h3, .vigila-space-home h4) {
+    margin: 0; max-width: none; font-family: inherit; font-size: inherit;
+    font-weight: inherit; line-height: inherit; letter-spacing: inherit;
+  }
+  :where(.vigila-space-home a) { color: inherit; text-decoration: inherit; }
+  :where(.vigila-space-home .grid) { gap: 0; }
+  :where(.vigila-space-home .caret) { vertical-align: baseline; }
+  :where(.vigila-space-home .logo-marquee) { flex: none; min-width: 0; }
+}
