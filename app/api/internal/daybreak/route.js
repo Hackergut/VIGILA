@@ -1,21 +1,12 @@
 import { NextResponse } from "next/server";
-import { timingSafeEqual } from "node:crypto";
+import { isAuthorizedBearer } from "@/lib/vigila/auth.mjs";
 import { createInternalDaybreakSession } from "@/lib/vigila/daybreak";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-function authorized(request) {
-  const expected = process.env.VIGILA_DAYBREAK_INTERNAL_TOKEN;
-  const supplied = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? "";
-  if (!expected || !supplied) return false;
-  const a = Buffer.from(expected);
-  const b = Buffer.from(supplied);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
 export async function POST(request) {
-  if (!authorized(request)) {
+  if (!isAuthorizedBearer(request, process.env.VIGILA_DAYBREAK_INTERNAL_TOKEN)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
