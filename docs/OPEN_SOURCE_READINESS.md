@@ -10,7 +10,7 @@ This is the release gate for the first public VIGILA Community release. Items ar
 - [ ] Generate a direct and transitive dependency license inventory.
 - [ ] Review fonts, logos, icons, screenshots, images and datasets for redistribution rights.
 - [ ] Confirm third-party notices are retained.
-- [ ] Decide whether the current public monorepo remains MIT or whether future proprietary code is kept in a separate repository. Do not assume existing MIT grants can be revoked.
+- [x] Licensing decision confirmed by maintainer: keep MIT for all code already in this repository; develop any future proprietary Enterprise modules in a separate repository. Do not assume existing MIT grants can be revoked.
 
 ## 2. Secrets and private data
 
@@ -52,7 +52,12 @@ This is the release gate for the first public VIGILA Community release. Items ar
 
 ## Current known blockers
 
+- **High priority — DNS rebinding / SSRF TOCTOU:** the scanner resolves and checks DNS answers before calling the HTTP client, but the subsequent request resolves the hostname again. The ZAP worker similarly validates DNS before launching ZAP, which then performs its own resolution. Pin the validated address for the actual connection or enforce equivalent network-level egress controls before exposing scans to untrusted users. Add regression tests for rebinding and redirects.
+- The Daybreak internal route had an incorrectly escaped Bearer-token regex. This was corrected on the readiness branch; it still requires a regression test and must remain disabled until the organization/project is approved.
+- The CLI README referenced a logo asset that is not present in the scanner package tree. Documentation and npm package contents are being corrected.
+
+
 - Existing agent-platform CI run for commit 7a35fc5243fcf5bd7394c33b28edbecfa2b62a4b failed in both jobs. The archived job logs were unavailable during this review, so the cause is not yet established.
-- Root README currently mixes the managed Agent story with the downloadable Community CLI story; these must be clearly distinguished.
+- Root README now distinguishes the managed Agent from the Community CLI.
 - The root MIT license covers the repository, not just the scanner. The project must not market the current repository as scanner-only open core.
 - Dependency, asset provenance and Git-history secret audits have not yet been completed.
