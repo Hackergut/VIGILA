@@ -13,7 +13,7 @@ This document separates tools that can run in public CI from optional vendor pla
 | VIGILA tests | Scanner and ZAP worker regression tests | Validate VIGILA-specific behaviour |
 | OWASP ZAP Baseline | Passive web application baseline checks | Additional authorised HTTP surface checks; not an active penetration test |
 
-The GitHub security workflow now configures CodeQL, Gitleaks, OpenSSF Scorecard, Semgrep CE, Trivy, OSV-Scanner and CycloneDX SBOM generation. Configuration is not evidence of a successful scan: review the latest workflow run and artifacts before marking a control complete. The workflow is an additional signal, not a certification. Review each alert and retain evidence of triage. Actions are currently referenced by major-version tags; pin third-party Actions to verified full commit SHAs before treating the workflow as a hardened supply-chain pipeline.
+The GitHub security workflow now configures CodeQL, Gitleaks, OpenSSF Scorecard, Semgrep CE, Trivy, OSV-Scanner and CycloneDX SBOM generation. Configuration is not evidence of a successful scan: review the latest workflow run and artifacts before marking a control complete. The workflow is an additional signal, not a certification. Review each alert and retain evidence of triage. Third-party GitHub Actions in the two workflows are pinned to full commit SHAs (with the corresponding release tag in a comment). Re-verify the commit SHA against the upstream release whenever an action is updated.
 
 ## Optional independent tools
 
